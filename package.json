@@ -11,7 +11,7 @@
     "seed": "node src/db/seed.js",
     "db:export": "node src/db/exportDb.js",
     "db:import": "node src/db/importDb.js",
-    "test": "node --test tests"
+    "test": "node --test tests/app.test.js tests/config.test.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
