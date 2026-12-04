@@ -1,0 +1,32 @@
+<mxfile host="app.diagrams.net" modified="2026-12-04T20:00:00.000Z" agent="Copilot" version="24.7.17" type="device">
+  <diagram id="orvba-erd" name="MongoDB ERD">
+    <mxGraphModel dx="1169" dy="827" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="user" value="User&lt;br&gt;_id, profile, auth" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="90" width="190" height="80" as="geometry"/></mxCell>
+        <mxCell id="mechanic" value="Mechanic&lt;br&gt;_id, status, location" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="470" y="90" width="190" height="80" as="geometry"/></mxCell>
+        <mxCell id="category" value="ServiceCategory&lt;br&gt;_id, name, active" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="900" y="90" width="210" height="80" as="geometry"/></mxCell>
+        <mxCell id="request" value="Request&lt;br&gt;_id, status, type&lt;br&gt;userId, mechanicId, categoryId" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="470" y="330" width="220" height="100" as="geometry"/></mxCell>
+        <mxCell id="message" value="Message&lt;br&gt;requestId, sender, body" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="340" width="190" height="80" as="geometry"/></mxCell>
+        <mxCell id="attachment" value="Attachment&lt;br&gt;requestId, uploader, file metadata" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="250" y="340" width="190" height="80" as="geometry"/></mxCell>
+        <mxCell id="payment" value="Payment&lt;br&gt;requestId, invoice, status" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="740" y="340" width="190" height="80" as="geometry"/></mxCell>
+        <mxCell id="feedback" value="Feedback&lt;br&gt;sender, role, message" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="590" width="190" height="80" as="geometry"/></mxCell>
+        <mxCell id="refresh" value="RefreshToken&lt;br&gt;subject, hash, expiry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="250" y="590" width="190" height="80" as="geometry"/></mxCell>
+        <mxCell id="admin" value="Admin&lt;br&gt;username, password hash" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="470" y="590" width="190" height="80" as="geometry"/></mxCell>
+        <mxCell id="joblog" value="JobLog&lt;br&gt;type, status, run summary" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="740" y="590" width="190" height="80" as="geometry"/></mxCell>
+        <mxCell id="r1" value="1:N creates" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="user" target="request"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r2" value="1:N assigned" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="mechanic" target="request"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r3" value="N:M offers" style="endArrow=block;startArrow=block;html=1;rounded=0;" edge="1" parent="1" source="mechanic" target="category"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r4" value="1:N categorizes" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="category" target="request"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r5" value="1:N" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="request" target="message"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r6" value="1:N" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="request" target="attachment"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r7" value="1:1" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="request" target="payment"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r8" value="1:N author" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="user" target="feedback"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r9" value="1:N tokens" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="user" target="refresh"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r10" value="1:N audits" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="admin" target="joblog"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="note" value="Feedback and refresh-token subject references are role-aware / polymorphic." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#555555;" vertex="1" parent="1"><mxGeometry x="40" y="720" width="850" height="30" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

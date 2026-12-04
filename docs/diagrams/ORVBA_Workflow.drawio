@@ -1,0 +1,33 @@
+<mxfile host="app.diagrams.net" modified="2026-12-04T20:00:00.000Z" agent="Copilot" version="24.7.17" type="device">
+  <diagram id="orvba-workflow" name="Request Workflow">
+    <mxGraphModel dx="1169" dy="827" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="start" value="Owner signs in" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="470" y="30" width="200" height="55" as="geometry"/></mxCell>
+        <mxCell id="input" value="Enter location, issue, urgency, vehicle and category" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="450" y="115" width="240" height="60" as="geometry"/></mxCell>
+        <mxCell id="persist" value="API validates and stores Request in MongoDB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1"><mxGeometry x="450" y="205" width="240" height="60" as="geometry"/></mxCell>
+        <mxCell id="decision" value="Dispatch type?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="485" y="300" width="170" height="90" as="geometry"/></mxCell>
+        <mxCell id="direct" value="Direct request to selected mechanic" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" vertex="1" parent="1"><mxGeometry x="140" y="315" width="220" height="60" as="geometry"/></mxCell>
+        <mxCell id="broadcast" value="Broadcast to eligible nearby mechanics via Socket.IO" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" vertex="1" parent="1"><mxGeometry x="780" y="315" width="250" height="60" as="geometry"/></mxCell>
+        <mxCell id="accept" value="Mechanic accepts eligible request" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1"><mxGeometry x="780" y="420" width="250" height="60" as="geometry"/></mxCell>
+        <mxCell id="atomic" value="Atomic first-accept-wins update&lt;br&gt;One mechanic is assigned" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="450" y="520" width="240" height="70" as="geometry"/></mxCell>
+        <mxCell id="conflict" value="Competing accepts receive HTTP 409; job disappears from other feeds" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1"><mxGeometry x="790" y="535" width="250" height="70" as="geometry"/></mxCell>
+        <mxCell id="service" value="Chat, job status, attachment and invoice" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="450" y="630" width="240" height="60" as="geometry"/></mxCell>
+        <mxCell id="finish" value="Owner records payment state and feedback" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" vertex="1" parent="1"><mxGeometry x="450" y="730" width="240" height="60" as="geometry"/></mxCell>
+        <mxCell id="admin" value="Admin reviews mechanics, manages categories and monitors activity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1"><mxGeometry x="45" y="535" width="260" height="70" as="geometry"/></mxCell>
+        <mxCell id="a1" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="start" target="input"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a2" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="input" target="persist"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a3" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="persist" target="decision"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a4" value="Direct" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="decision" target="direct"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a5" value="Broadcast" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="decision" target="broadcast"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a6" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="broadcast" target="accept"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a7" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="accept" target="atomic"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a8" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="direct" target="atomic"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a9" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="atomic" target="service"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a10" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="atomic" target="conflict"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a11" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="service" target="finish"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

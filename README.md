@@ -63,6 +63,17 @@ erDiagram
 
 ---
 
+## Editable Draw.io Diagrams
+
+Open these `.drawio` files with diagrams.net / Draw.io:
+
+- `docs/diagrams/ORVBA_Architecture.drawio`
+- `docs/diagrams/ORVBA_ERD.drawio`
+- `docs/diagrams/ORVBA_Workflow.drawio`
+- [Capstone project report PDF](docs/ORVBA_Project_Report.pdf)
+
+---
+
 ## Local Setup, Database Restore, Seeding & Testing
 
 1. **Ensure MongoDB** is running on `127.0.0.1:27017` for local development.
