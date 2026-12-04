@@ -4,17 +4,19 @@ Full-stack roadside breakdown assistance platform built with **React 18 + Vite**
 
 ---
 
-## Live Production & API Endpoints
+## Deployment & API Endpoints
 
 - **Local Development URL**: `http://localhost:3000`
-- **Production Cloud Deployment URL (HTTPS)**: Configure via `render.yaml` / `Dockerfile` + MongoDB Atlas (`<your-render-or-railway-https-url>`)
+- **Production Cloud Deployment URL (HTTPS)**: Not configured yet. Deploy the Render blueprint with a managed MongoDB URI and trusted frontend origin to create the live URL.
 - **Health Check Endpoint**: `/api/health` (and `/api/v1/health`)
 - **Interactive OpenAPI / Swagger Docs**: `/api/v1/docs` (spec at `/api/v1/openapi.json`)
 - **Database Export File**: `database/orvba_db_export.json`
 
 ---
 
-## Demo Test Credentials (All 3 Roles)
+## Local Demo Credentials (All 3 Roles)
+
+These credentials are for local/demo databases only. Never use them in production.
 
 | Role | Portal Route | Login Identifier | Password | Status / Details |
 | :--- | :--- | :--- | :--- | :--- |
@@ -102,5 +104,5 @@ erDiagram
 
 1. Push the repository to GitHub with `main` as the default branch (`.github/workflows/ci-cd.yml` runs `npm ci`, `npm run build`, `npm run migrate`, and `npm test` automatically on every push).
 2. Create a managed **MongoDB Atlas** cluster and copy the `mongodb+srv://...` connection string.
-3. Deploy via **Render** (`render.yaml`) or **Docker** (`Dockerfile`), setting `MONGO_URI`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, and `CORS_ORIGINS`.
+3. Deploy via **Render** (`render.yaml`) or **Docker** (`Dockerfile`), setting `MONGO_URI`, `ADMIN_PASSWORD`, and `CORS_ORIGINS`. Render generates the JWT secrets; production startup rejects missing or weak secrets, a localhost database, and non-HTTPS or wildcard CORS origins.
 4. Optionally add `RENDER_DEPLOY_HOOK_URL` to GitHub repository variables to enable automatic production redeployment on green `main` builds.

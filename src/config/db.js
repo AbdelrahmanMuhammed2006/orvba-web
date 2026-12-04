@@ -4,6 +4,54 @@ const bcrypt = require('bcryptjs');
 const Admin = require('../models/Admin');
 const ServiceCategory = require('../models/ServiceCategory');
 
+function validateProductionConfig() {
+  if (process.env.NODE_ENV !== 'production') {
+    return;
+  }
+
+  const required = ['MONGO_URI', 'JWT_SECRET', 'JWT_REFRESH_SECRET', 'ADMIN_PASSWORD', 'CORS_ORIGINS'];
+  const missing = required.filter((key) => !process.env[key] || !process.env[key].trim());
+  if (missing.length) {
+    throw new Error(`Missing required production environment variable(s): ${missing.join(', ')}`);
+  }
+
+  if (process.env.JWT_SECRET.length < 32 || process.env.JWT_REFRESH_SECRET.length < 32) {
+    throw new Error('Production JWT_SECRET and JWT_REFRESH_SECRET must each be at least 32 characters.');
+  }
+  if (process.env.ADMIN_PASSWORD.length < 12) {
+    throw new Error('Production ADMIN_PASSWORD must be at least 12 characters.');
+  }
+
+  let mongoUrl;
+  try {
+    mongoUrl = new URL(process.env.MONGO_URI);
+  } catch (error) {
+    throw new Error('Production MONGO_URI must be a valid MongoDB connection string.');
+  }
+  if (!['mongodb:', 'mongodb+srv:'].includes(mongoUrl.protocol)) {
+    throw new Error('Production MONGO_URI must use the mongodb or mongodb+srv protocol.');
+  }
+  if (['localhost', '127.0.0.1', '::1'].includes(mongoUrl.hostname)) {
+    throw new Error('Production MONGO_URI must point to a managed or remote MongoDB deployment.');
+  }
+
+  const origins = process.env.CORS_ORIGINS.split(',').map((origin) => origin.trim()).filter(Boolean);
+  if (!origins.length || origins.includes('*')) {
+    throw new Error('Production CORS_ORIGINS must list explicit trusted HTTPS origins; wildcards are not allowed.');
+  }
+  for (const origin of origins) {
+    let parsedOrigin;
+    try {
+      parsedOrigin = new URL(origin);
+    } catch (error) {
+      throw new Error('Each production CORS_ORIGINS entry must be a valid HTTPS origin.');
+    }
+    if (parsedOrigin.protocol !== 'https:' || parsedOrigin.origin !== origin) {
+      throw new Error('Each production CORS_ORIGINS entry must be an HTTPS origin without a path.');
+    }
+  }
+}
+
 const DEFAULT_CATEGORIES = [
   {
     name: 'Battery & Electrical',
@@ -47,6 +95,10 @@ function getMongoUri() {
 }
 
 async function ensureCoreSeeds() {
+  if (process.env.NODE_ENV === 'production' && !process.env.ADMIN_PASSWORD) {
+    throw new Error('ADMIN_PASSWORD must be set before creating the production administrator account.');
+  }
+
   const adminCount = await Admin.countDocuments();
   if (adminCount === 0) {
     const hashedPassword = await bcrypt.hash(process.env.ADMIN_PASSWORD || 'admin123', 10);
@@ -67,6 +119,7 @@ async function ensureCoreSeeds() {
 }
 
 async function connectDB() {
+  validateProductionConfig();
   if (mongoose.connection.readyState === 1) {
     await ensureCoreSeeds();
     return mongoose.connection;
@@ -78,6 +131,7 @@ async function connectDB() {
 
 module.exports = {
   connectDB,
+  validateProductionConfig,
   getMongoUri,
   ensureCoreSeeds,
   DEFAULT_CATEGORIES

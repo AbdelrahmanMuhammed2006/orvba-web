@@ -5,20 +5,27 @@ const User = require('../models/User');
 const Mechanic = require('../models/Mechanic');
 const Admin = require('../models/Admin');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'orvba_jwt_secret_key_2026';
 const ACCESS_TOKEN_TTL = process.env.ACCESS_TOKEN_TTL || '1h';
 const REFRESH_TOKEN_TTL_DAYS = Number(process.env.REFRESH_TOKEN_TTL_DAYS) || 7;
+
+function getJwtSecret() {
+  const secret = process.env.JWT_SECRET;
+  if (process.env.NODE_ENV === 'production' && (!secret || secret.length < 32)) {
+    throw new Error('JWT_SECRET must be configured with at least 32 characters in production.');
+  }
+  return secret || 'orvba_jwt_secret_key_2026';
+}
 
 function hashToken(raw) {
   return crypto.createHash('sha256').update(String(raw)).digest('hex');
 }
 
 function signToken(payload) {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: ACCESS_TOKEN_TTL });
+  return jwt.sign(payload, getJwtSecret(), { expiresIn: ACCESS_TOKEN_TTL });
 }
 
 function verifyToken(token) {
-  return jwt.verify(token, JWT_SECRET);
+  return jwt.verify(token, getJwtSecret());
 }
 
 async function issueAuthTokens(subjectId, role, name) {
