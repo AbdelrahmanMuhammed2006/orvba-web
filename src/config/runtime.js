@@ -86,7 +86,7 @@ function getMongoHostname(uri) {
   return normalizeHostname(parsed.hostname);
 }
 
-function parseCorsOrigins(rawOrigins, nodeEnv = process.env.NODE_ENV) {
+function parseCorsOrigins(rawOrigins, nodeEnv = process.env.NODE_ENV, environment = process.env) {
   if (typeof rawOrigins !== 'string' || !rawOrigins.trim()) {
     throw new Error('CORS_ORIGINS must contain an explicit comma-separated origin allowlist.');
   }
@@ -106,6 +106,7 @@ function parseCorsOrigins(rawOrigins, nodeEnv = process.env.NODE_ENV) {
       throw new Error('Each CORS_ORIGINS entry must be an exact origin without credentials, path, query, or fragment.');
     }
     if (parsed.protocol === 'https:') continue;
+    if (environment.CODESPACES === 'true' && origin === 'http://localhost:3000') continue;
     if (
       nodeEnv !== 'production' &&
       parsed.protocol === 'http:' &&
@@ -114,6 +115,9 @@ function parseCorsOrigins(rawOrigins, nodeEnv = process.env.NODE_ENV) {
       continue;
     }
     throw new Error('CORS_ORIGINS entries must use HTTPS; HTTP is allowed only for local development origins.');
+  }
+  if (environment.CODESPACES === 'true' && !origins.includes('http://localhost:3000')) {
+    origins.push('http://localhost:3000');
   }
   return origins;
 }
@@ -174,7 +178,7 @@ async function validateRuntimeConfig(env = process.env, { resolveMongoDns = true
     }
   }
 
-  parseCorsOrigins(env.CORS_ORIGINS, env.NODE_ENV);
+  parseCorsOrigins(env.CORS_ORIGINS, env.NODE_ENV, env);
 }
 
 module.exports = {
