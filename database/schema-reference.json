@@ -2,22 +2,21 @@
   "type": "schema-reference",
   "title": "ORVBA MongoDB collections",
   "containsAccountRecords": false,
-  "restoreInstructions": "Run npm run migrate followed by npm run seed. Set demo passwords privately in .env before seeding.",
   "collections": [
     {
       "name": "admins",
       "model": "Admin",
-      "purpose": "Administrator accounts and access control"
+      "purpose": "Administrator role definitions"
     },
     {
       "name": "users",
       "model": "User",
-      "purpose": "Vehicle-owner accounts"
+      "purpose": "Vehicle-owner records"
     },
     {
       "name": "mechanics",
       "model": "Mechanic",
-      "purpose": "Service-provider accounts and availability"
+      "purpose": "Service-provider role and availability metadata"
     },
     {
       "name": "servicecategories",
