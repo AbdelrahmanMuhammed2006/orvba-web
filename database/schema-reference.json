@@ -1,0 +1,63 @@
+{
+  "type": "schema-reference",
+  "title": "ORVBA MongoDB collections",
+  "containsAccountRecords": false,
+  "restoreInstructions": "Run npm run migrate followed by npm run seed. Set demo passwords privately in .env before seeding.",
+  "collections": [
+    {
+      "name": "admins",
+      "model": "Admin",
+      "purpose": "Administrator accounts and access control"
+    },
+    {
+      "name": "users",
+      "model": "User",
+      "purpose": "Vehicle-owner accounts"
+    },
+    {
+      "name": "mechanics",
+      "model": "Mechanic",
+      "purpose": "Service-provider accounts and availability"
+    },
+    {
+      "name": "servicecategories",
+      "model": "ServiceCategory",
+      "purpose": "Breakdown service categories"
+    },
+    {
+      "name": "requests",
+      "model": "Request",
+      "purpose": "Roadside assistance requests and status"
+    },
+    {
+      "name": "messages",
+      "model": "Message",
+      "purpose": "Request conversations"
+    },
+    {
+      "name": "attachments",
+      "model": "Attachment",
+      "purpose": "Request file metadata"
+    },
+    {
+      "name": "payments",
+      "model": "Payment",
+      "purpose": "Service invoice and payment state"
+    },
+    {
+      "name": "feedbacks",
+      "model": "Feedback",
+      "purpose": "Service ratings and moderation state"
+    },
+    {
+      "name": "refreshtokens",
+      "model": "RefreshToken",
+      "purpose": "Refresh-session lifecycle metadata"
+    },
+    {
+      "name": "joblogs",
+      "model": "JobLog",
+      "purpose": "Background job and audit records"
+    }
+  ]
+}

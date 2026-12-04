@@ -10,7 +10,7 @@ Full-stack roadside breakdown assistance platform built with **React 18 + Vite**
 - **Production Cloud Deployment URL (HTTPS)**: Not configured yet. Deploy the Render blueprint with a managed MongoDB URI and trusted frontend origin to create the live URL.
 - **Health Check Endpoint**: `/api/health` (and `/api/v1/health`)
 - **Interactive OpenAPI / Swagger Docs**: `/api/v1/docs` (spec at `/api/v1/openapi.json`)
-- **Database Export File**: `database/orvba_db_export.json`
+- **Database schema reference**: `database/schema-reference.json` (collection names and descriptions only; no account records)
 
 ---
 
@@ -91,21 +91,16 @@ Open these `.drawio` files with diagrams.net / Draw.io:
    ```
 3. **Configure environment**:
    Copy `.env.example` to `.env`, set `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `DEMO_USER_PASSWORD`, and `DEMO_MECHANIC_PASSWORD`, and replace `JWT_SECRET` with a unique random value of at least 32 characters (for example, `node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"`). Set `CORS_ORIGINS` to exact local origins. Use unique values of at least 12 characters for passwords; never commit `.env`.
-4. **Initialize Database (choose either import or seed)**:
-   - Import the included database snapshot (`database/orvba_db_export.json`):
-     ```bash
-     npm run migrate
-     npm run db:import
-     ```
-   - Or generate fresh local demo data:
-     ```bash
-     npm run migrate
-     npm run seed
-     ```
-     To reset and recreate the disposable demo dataset:
-     ```bash
-     node src/db/seed.js --reset
-     ```
+4. **Initialize a fresh local database**:
+   ```bash
+   npm run migrate
+   npm run seed
+   ```
+   Demo seeding requires owner-set `DEMO_USER_PASSWORD` and `DEMO_MECHANIC_PASSWORD` values of at least 12 characters. It is disabled in production. To reset and recreate the disposable demo dataset:
+   ```bash
+   node src/db/seed.js --reset
+   ```
+   Optional local exports are written to `database/private/orvba_db_export.json`, which is ignored by Git and excluded from the workspace. The private export is not included in the repository or submission archive.
 5. **Build React production bundle & start server**:
    ```bash
    npm run build

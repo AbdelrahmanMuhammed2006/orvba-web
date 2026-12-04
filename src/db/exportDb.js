@@ -32,7 +32,7 @@ async function exportDatabase() {
     }
   };
 
-  const outDir = path.join(__dirname, '..', '..', 'database');
+  const outDir = path.join(__dirname, '..', '..', 'database', 'private');
   if (!fs.existsSync(outDir)) {
     fs.mkdirSync(outDir, { recursive: true });
   }

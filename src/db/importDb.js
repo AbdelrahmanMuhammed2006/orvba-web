@@ -15,7 +15,7 @@ const JobLog = require('../models/JobLog');
 
 async function importDatabase() {
   await connectDB();
-  const filePath = path.join(__dirname, '..', '..', 'database', 'orvba_db_export.json');
+  const filePath = path.join(__dirname, '..', '..', 'database', 'private', 'orvba_db_export.json');
   if (!fs.existsSync(filePath)) {
     throw new Error(`Database export file not found: ${filePath}`);
   }
