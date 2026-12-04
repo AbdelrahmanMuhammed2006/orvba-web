@@ -1,5 +1,6 @@
 const cors = require('cors');
 const rateLimit = require('express-rate-limit');
+const { isAllowedCorsOrigin, parseCorsOrigins } = require('../config/runtime');
 
 function sanitizeValue(value) {
   if (typeof value === 'string') {
@@ -35,24 +36,16 @@ function sanitizeInput(req, res, next) {
 }
 
 function createCorsMiddleware() {
-  const raw = process.env.CORS_ORIGINS || 'http://localhost:3000,http://localhost:3001,http://localhost:5173';
-  const allowlist = raw
-    .split(',')
-    .map((o) => o.trim())
-    .filter(Boolean);
+  const allowlist = new Set(parseCorsOrigins(process.env.CORS_ORIGINS));
 
   return cors((req, callback) => {
     const origin = req.header('Origin');
-    if (!origin || allowlist.includes('*') || allowlist.includes(origin)) {
+    if (!origin) {
+      return callback(null, { origin: false });
+    }
+    if (isAllowedCorsOrigin(origin, allowlist)) {
       return callback(null, { origin: true, credentials: true });
     }
-    try {
-      const originHost = new URL(origin).host;
-      const requestHost = req.header('X-Forwarded-Host') || req.header('Host');
-      if (requestHost && originHost === requestHost) {
-        return callback(null, { origin: true, credentials: true });
-      }
-    } catch (e) {}
     return callback(new Error('Origin not allowed by CORS policy'));
   });
 }

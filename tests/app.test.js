@@ -1,5 +1,7 @@
 process.env.NODE_ENV = 'test';
 process.env.MONGO_URI = 'mongodb://127.0.0.1:27017/orvba_test_db';
+process.env.JWT_SECRET = require('node:crypto').randomBytes(48).toString('hex');
+process.env.CORS_ORIGINS = 'http://localhost:3000,http://localhost:3001,http://localhost:5173';
 process.env.ADMIN_USERNAME = 'test-admin';
 process.env.ADMIN_PASSWORD = 'test-admin-password-1234';
 

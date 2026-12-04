@@ -82,7 +82,7 @@ Open these `.drawio` files with diagrams.net / Draw.io:
    npm install
    ```
 3. **Configure environment**:
-   Copy `.env.example` to `.env`, then set `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `DEMO_USER_PASSWORD`, and `DEMO_MECHANIC_PASSWORD`. Use unique values of at least 12 characters for passwords; never commit `.env`.
+   Copy `.env.example` to `.env`, set `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `DEMO_USER_PASSWORD`, and `DEMO_MECHANIC_PASSWORD`, and replace `JWT_SECRET` with a unique random value of at least 32 characters (for example, `node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"`). Set `CORS_ORIGINS` to exact local origins. Use unique values of at least 12 characters for passwords; never commit `.env`.
 4. **Initialize Database (choose either import or seed)**:
    - Import the included database snapshot (`database/orvba_db_export.json`):
      ```bash
@@ -103,7 +103,7 @@ Open these `.drawio` files with diagrams.net / Draw.io:
    npm run build
    npm start
    ```
-6. **Run automated test suite (25 integration, WebSocket, and configuration tests)**:
+6. **Run automated test suite (26 integration, WebSocket, and configuration tests)**:
    ```bash
    npm test
    ```
@@ -114,5 +114,5 @@ Open these `.drawio` files with diagrams.net / Draw.io:
 
 1. Push the repository to GitHub with `main` as the default branch (`.github/workflows/ci-cd.yml` runs `npm ci`, `npm run build`, `npm run migrate`, and `npm test` automatically on every push).
 2. Create a managed **MongoDB Atlas** cluster and copy the `mongodb+srv://...` connection string.
-3. Deploy via **Render** (`render.yaml`) or **Docker** (`Dockerfile`), setting a remote `MONGO_URI`, `ADMIN_USERNAME`, a unique `ADMIN_PASSWORD` of at least 12 characters, and `CORS_ORIGINS` to the deployed HTTPS origin. Render generates the JWT secrets; production startup rejects missing or weak secrets, a localhost database, and non-HTTPS or wildcard CORS origins.
+3. Deploy via **Render** (`render.yaml`) or **Docker** (`Dockerfile`), setting a remote `MONGO_URI`, `ADMIN_USERNAME`, a unique `ADMIN_PASSWORD` of at least 12 characters, and `CORS_ORIGINS` to the exact deployed HTTPS origin. Render generates the single `JWT_SECRET` used to sign access tokens. The old `JWT_REFRESH_SECRET` setting is not used: refresh tokens are random opaque values stored as SHA-256 hashes. Startup validates credentials in every environment and rejects weak JWT secrets, local/private production database hosts, and wildcard, non-exact, or non-HTTPS production origins.
 4. Optionally add `RENDER_DEPLOY_HOOK_URL` as a GitHub Actions **repository secret** (Settings → Secrets and variables → Actions) to enable automatic production redeployment on green `main` builds.

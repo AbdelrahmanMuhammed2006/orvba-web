@@ -1,15 +1,21 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { validateProductionConfig } = require('../src/config/db');
+const {
+  isNonPublicAddress,
+  isNonPublicMongoHostname,
+  isAllowedCorsOrigin,
+  parseCorsOrigins,
+  validateRuntimeConfig
+} = require('../src/config/runtime');
 const { signToken } = require('../src/middleware/auth');
 const { runSeed } = require('../src/db/seed');
 
 const productionConfig = {
   NODE_ENV: 'production',
-  MONGO_URI: 'mongodb+srv://user:password@cluster.example.mongodb.net/orvba',
+  MONGO_URI: 'mongodb+srv://user:password@cluster0.abcd.mongodb.net/orvba',
   JWT_SECRET: 'a'.repeat(40),
-  JWT_REFRESH_SECRET: 'b'.repeat(40),
   ADMIN_PASSWORD: 'a-secure-production-password',
+  ADMIN_USERNAME: 'orvba-admin',
   CORS_ORIGINS: 'https://orvba.example.com'
 };
 
@@ -59,38 +65,66 @@ async function withEnvironmentAsync(values, callback) {
   }
 }
 
-test('production configuration accepts managed MongoDB and explicit HTTPS origins', () => {
-  withEnvironment(productionConfig, () => {
-    assert.doesNotThrow(validateProductionConfig);
+test('startup configuration accepts valid credentials and exact HTTPS origins', async () => {
+  await withEnvironmentAsync(productionConfig, async () => {
+    await assert.doesNotReject(() => validateRuntimeConfig(process.env, { resolveMongoDns: false }));
   });
 });
 
-test('production configuration rejects missing secrets and local databases', () => {
-  withEnvironment({ ...productionConfig, JWT_SECRET: undefined }, () => {
-    assert.throws(validateProductionConfig, /JWT_SECRET/);
+test('startup configuration requires a strong JWT secret and administrator credentials in every mode', async () => {
+  await withEnvironmentAsync({ ...productionConfig, NODE_ENV: 'test', JWT_SECRET: undefined }, async () => {
+    await assert.rejects(validateRuntimeConfig(process.env), /JWT_SECRET/);
   });
-
-  withEnvironment({ ...productionConfig, MONGO_URI: 'mongodb://127.0.0.1:27017/orvba' }, () => {
-    assert.throws(validateProductionConfig, /managed or remote MongoDB/);
+  await withEnvironmentAsync({ ...productionConfig, JWT_SECRET: 'short' }, async () => {
+    await assert.rejects(validateRuntimeConfig(process.env), /JWT_SECRET/);
   });
-});
-
-test('production configuration rejects weak admin passwords and unsafe CORS origins', () => {
-  withEnvironment({ ...productionConfig, ADMIN_PASSWORD: 'admin123' }, () => {
-    assert.throws(validateProductionConfig, /ADMIN_PASSWORD/);
+  await withEnvironmentAsync({ ...productionConfig, ADMIN_USERNAME: undefined }, async () => {
+    await assert.rejects(validateRuntimeConfig(process.env), /ADMIN_USERNAME/);
   });
-
-  withEnvironment({ ...productionConfig, CORS_ORIGINS: '*' }, () => {
-    assert.throws(validateProductionConfig, /wildcards/);
-  });
-
-  withEnvironment({ ...productionConfig, CORS_ORIGINS: 'http://orvba.example.com' }, () => {
-    assert.throws(validateProductionConfig, /HTTPS origin/);
+  await withEnvironmentAsync({ ...productionConfig, ADMIN_PASSWORD: 'admin123' }, async () => {
+    await assert.rejects(validateRuntimeConfig(process.env), /ADMIN_PASSWORD/);
   });
 });
 
-test('JWT signing does not fall back to the development key in production', () => {
-  withEnvironment({ NODE_ENV: 'production', JWT_SECRET: undefined }, () => {
+test('CORS allowlists require HTTPS and match origins exactly', () => {
+  assert.deepEqual(parseCorsOrigins('https://orvba.example.com', 'production'), ['https://orvba.example.com']);
+  for (const origin of ['*', 'https://orvba.example.com/path', 'http://orvba.example.com']) {
+    assert.throws(() => parseCorsOrigins(origin, 'production'));
+  }
+  assert.deepEqual(parseCorsOrigins('http://localhost:3000', 'development'), ['http://localhost:3000']);
+  assert.equal(isAllowedCorsOrigin('https://orvba.example.com', new Set(['https://orvba.example.com'])), true);
+  assert.equal(isAllowedCorsOrigin('https://orvba.example.com.evil.test', new Set(['https://orvba.example.com'])), false);
+});
+
+test('production MongoDB validation rejects local, reserved, and private addresses', async () => {
+  for (const hostname of ['localhost', 'db.local', 'db.internal', 'db.example', 'db.svc', 'db.private', '10.0.0.4', '172.20.1.1', '192.168.1.2', '::1', 'fc00::1']) {
+    assert.equal(isNonPublicMongoHostname(hostname), true, hostname);
+  }
+  for (const address of [
+    '127.0.0.1',
+    '169.254.1.1',
+    '10.1.2.3',
+    '192.168.0.1',
+    '::1',
+    'fe80::1',
+    '2001::1',
+    '2002::1',
+    '3fff::1',
+    '64:ff9b:1::1'
+  ]) {
+    assert.equal(isNonPublicAddress(address), true, address);
+  }
+  assert.equal(isNonPublicMongoHostname('cluster0.abcd.mongodb.net'), false);
+  assert.equal(isNonPublicAddress('8.8.8.8'), false);
+  assert.equal(isNonPublicAddress('2606:4700:4700::1111'), false);
+
+  await withEnvironmentAsync({ ...productionConfig, MONGO_URI: 'mongodb://192.168.1.2:27017/orvba' }, async () => {
+    await assert.rejects(validateRuntimeConfig(process.env), /public MongoDB hostname/);
+  });
+});
+
+test('JWT signing does not use a development fallback in any environment', () => {
+  withEnvironment({ NODE_ENV: 'development', JWT_SECRET: undefined }, () => {
     assert.throws(() => signToken({ id: 'test' }), /JWT_SECRET/);
   });
 });

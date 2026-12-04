@@ -10,10 +10,10 @@ const REFRESH_TOKEN_TTL_DAYS = Number(process.env.REFRESH_TOKEN_TTL_DAYS) || 7;
 
 function getJwtSecret() {
   const secret = process.env.JWT_SECRET;
-  if (process.env.NODE_ENV === 'production' && (!secret || secret.length < 32)) {
-    throw new Error('JWT_SECRET must be configured with at least 32 characters in production.');
+  if (!secret || secret.length < 32) {
+    throw new Error('JWT_SECRET must be configured with at least 32 characters in every environment.');
   }
-  return secret || 'orvba_jwt_secret_key_2026';
+  return secret;
 }
 
 function hashToken(raw) {
