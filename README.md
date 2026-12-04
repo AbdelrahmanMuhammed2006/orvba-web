@@ -114,5 +114,5 @@ Open these `.drawio` files with diagrams.net / Draw.io:
 
 1. Push the repository to GitHub with `main` as the default branch (`.github/workflows/ci-cd.yml` runs `npm ci`, `npm run build`, `npm run migrate`, and `npm test` automatically on every push).
 2. Create a managed **MongoDB Atlas** cluster and copy the `mongodb+srv://...` connection string.
-3. Deploy via **Render** (`render.yaml`) or **Docker** (`Dockerfile`), setting `MONGO_URI`, `ADMIN_PASSWORD`, and `CORS_ORIGINS`. Render generates the JWT secrets; production startup rejects missing or weak secrets, a localhost database, and non-HTTPS or wildcard CORS origins.
+3. Deploy via **Render** (`render.yaml`) or **Docker** (`Dockerfile`), setting a remote `MONGO_URI`, `ADMIN_USERNAME`, a unique `ADMIN_PASSWORD` of at least 12 characters, and `CORS_ORIGINS` to the deployed HTTPS origin. Render generates the JWT secrets; production startup rejects missing or weak secrets, a localhost database, and non-HTTPS or wildcard CORS origins.
 4. Optionally add `RENDER_DEPLOY_HOOK_URL` as a GitHub Actions **repository secret** (Settings → Secrets and variables → Actions) to enable automatic production redeployment on green `main` builds.
