@@ -1,5 +1,7 @@
 process.env.NODE_ENV = 'test';
 process.env.MONGO_URI = 'mongodb://127.0.0.1:27017/orvba_test_db';
+process.env.ADMIN_USERNAME = 'test-admin';
+process.env.ADMIN_PASSWORD = 'test-admin-password-1234';
 
 const { describe, it, before, after } = require('node:test');
 const assert = require('node:assert/strict');
@@ -116,7 +118,7 @@ describe('ORVBA Capstone Full-Stack Test Suite (20 Tests)', () => {
 
     const adminLogin = await reqJson('/api/v1/admin/auth/login', {
       method: 'POST',
-      body: { username: process.env.ADMIN_USERNAME || 'admin', password: process.env.ADMIN_PASSWORD || 'admin123' }
+      body: { username: process.env.ADMIN_USERNAME, password: process.env.ADMIN_PASSWORD }
     });
     assert.equal(adminLogin.status, 200);
     state.adminToken = adminLogin.data.token;
@@ -590,7 +592,7 @@ describe('ORVBA Capstone Full-Stack Test Suite (20 Tests)', () => {
     const passRes = await reqJson('/api/v1/admin/password', {
       method: 'PUT',
       token: state.adminToken,
-      body: { currentPassword: process.env.ADMIN_PASSWORD || 'admin123', newPassword: 'admin456' }
+      body: { currentPassword: process.env.ADMIN_PASSWORD, newPassword: 'admin456' }
     });
     assert.equal(passRes.status, 200);
 

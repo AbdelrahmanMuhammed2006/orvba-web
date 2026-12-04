@@ -95,15 +95,16 @@ function getMongoUri() {
 }
 
 async function ensureCoreSeeds() {
-  if (process.env.NODE_ENV === 'production' && !process.env.ADMIN_PASSWORD) {
-    throw new Error('ADMIN_PASSWORD must be set before creating the production administrator account.');
-  }
-
   const adminCount = await Admin.countDocuments();
   if (adminCount === 0) {
-    const hashedPassword = await bcrypt.hash(process.env.ADMIN_PASSWORD || 'admin123', 10);
+    const username = process.env.ADMIN_USERNAME;
+    const password = process.env.ADMIN_PASSWORD;
+    if (!username || !password || password.length < 12) {
+      throw new Error('Set ADMIN_USERNAME and an ADMIN_PASSWORD of at least 12 characters before initializing the database.');
+    }
+    const hashedPassword = await bcrypt.hash(password, 10);
     await Admin.create({
-      username: process.env.ADMIN_USERNAME || 'admin',
+      username,
       password: hashedPassword,
       name: 'Administrator'
     });

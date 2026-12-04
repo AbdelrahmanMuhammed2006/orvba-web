@@ -14,22 +14,17 @@ Full-stack roadside breakdown assistance platform built with **React 18 + Vite**
 
 ---
 
-## Local Demo Credentials (All 3 Roles)
+## Local-only demo accounts
 
-These credentials are for local/demo databases only. Never use them in production.
+The optional seed command creates disposable local demo accounts. Set unique passwords in your untracked `.env`; this repository contains no working account passwords. Never reuse these accounts or credentials in production.
 
-| Role | Portal Route | Login Identifier | Password | Status / Details |
-| :--- | :--- | :--- | :--- | :--- |
-| **Administrator** | `/admin` | `admin` | `admin123` | Super Admin (auto-seeded) |
-| **User 1** | `/user` | `user1@orvba.com` or `01010001000` | `user123` | Ahmed Driver (`Hyundai Tucson 2022`) |
-| **User 2** | `/user` | `user2@orvba.com` or `01010002000` | `user123` | Sara Motorist (`Toyota Corolla 2021`) |
-| **User 3** | `/user` | `user3@orvba.com` or `01010003000` | `user123` | Omar Fleet (`Kia Sportage 2023`) |
-| **Mechanic 1** | `/mechanic` | `mech1@orvba.com` or `01020002000` | `mech123` | `Allowed` — Turbo Nasr City (`Nasr City, Cairo`) |
-| **Mechanic 2** | `/mechanic?fresh=1` | `mech2@orvba.com` or `01030003000` | `mech123` | `Allowed` — Rescue Nasr City (`Nasr City, Cairo`) |
-| **Mechanic 3** | `/mechanic` | `mech3@orvba.com` or `01040004000` | `mech123` | `Pending` — Maadi Auto Care (test Admin approval) |
-| **Mechanic 4** | `/mechanic?fresh=1` | `mech4@orvba.com` or `01050005000` | `mech123` | `Allowed` — Heliopolis Quick Fix (`Heliopolis, Cairo`) |
+| Role | Local login identifier(s) | Password variable in `.env` |
+|---|---|---|
+| Administrator | Value of `ADMIN_USERNAME` | `ADMIN_PASSWORD` |
+| Vehicle owner | `user1@orvba.com`, `user2@orvba.com`, `user3@orvba.com` | `DEMO_USER_PASSWORD` |
+| Mechanic | `mech1@orvba.com` through `mech4@orvba.com` | `DEMO_MECHANIC_PASSWORD` |
 
-All three portals (`/user`, `/mechanic`, `/admin`) and the side-by-side `/workspace` view use isolated role-scoped storage and rotating refresh tokens so you can remain signed into all roles simultaneously.
+Use unique passwords of at least 12 characters. Demo seeding is disabled in production. Existing accounts keep their existing password; reset only a disposable local database if you need to recreate demo credentials.
 
 ---
 
@@ -70,22 +65,26 @@ erDiagram
 
 ## Local Setup, Database Restore, Seeding & Testing
 
-1. **Ensure MongoDB 9.0** is running on `127.0.0.1:27017`.
+1. **Ensure MongoDB** is running on `127.0.0.1:27017` for local development.
 2. **Install dependencies**:
    ```bash
    npm install
    ```
-3. **Configure environment** (optional; defaults work locally out of the box):
-   Copy `.env.example` to `.env` and adjust `MONGO_URI`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, and `CORS_ORIGINS`.
+3. **Configure environment**:
+   Copy `.env.example` to `.env`, then set `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `DEMO_USER_PASSWORD`, and `DEMO_MECHANIC_PASSWORD`. Use unique values of at least 12 characters for passwords; never commit `.env`.
 4. **Initialize Database (choose either import or seed)**:
    - Import the included database snapshot (`database/orvba_db_export.json`):
      ```bash
      npm run migrate
      npm run db:import
      ```
-   - Or reset and generate fresh demo data directly:
+   - Or generate fresh local demo data:
      ```bash
      npm run migrate
+     npm run seed
+     ```
+     To reset and recreate the disposable demo dataset:
+     ```bash
      node src/db/seed.js --reset
      ```
 5. **Build React production bundle & start server**:
@@ -93,7 +92,7 @@ erDiagram
    npm run build
    npm start
    ```
-6. **Run automated test suite (20 integration & WebSocket tests)**:
+6. **Run automated test suite (25 integration, WebSocket, and configuration tests)**:
    ```bash
    npm test
    ```

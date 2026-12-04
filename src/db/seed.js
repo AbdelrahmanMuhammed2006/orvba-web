@@ -11,6 +11,15 @@ const Feedback = require('../models/Feedback');
 const JobLog = require('../models/JobLog');
 
 async function runSeed(reset = false) {
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('Demo data seeding is disabled in production.');
+  }
+  const userPasswordValue = process.env.DEMO_USER_PASSWORD;
+  const mechanicPasswordValue = process.env.DEMO_MECHANIC_PASSWORD;
+  if (!userPasswordValue || userPasswordValue.length < 12 || !mechanicPasswordValue || mechanicPasswordValue.length < 12) {
+    throw new Error('Set DEMO_USER_PASSWORD and DEMO_MECHANIC_PASSWORD to values of at least 12 characters before seeding.');
+  }
+
   await connectDB();
 
   if (reset) {
@@ -28,8 +37,8 @@ async function runSeed(reset = false) {
   const categories = await ServiceCategory.find({ isActive: true }).lean();
   const catIds = categories.map((c) => c._id);
 
-  const userPassword = await bcrypt.hash('user123', 10);
-  const mechPassword = await bcrypt.hash('mech123', 10);
+  const userPassword = await bcrypt.hash(userPasswordValue, 10);
+  const mechPassword = await bcrypt.hash(mechanicPasswordValue, 10);
 
   const user1 = await User.findOneAndUpdate(
     { email: 'user1@orvba.com' },

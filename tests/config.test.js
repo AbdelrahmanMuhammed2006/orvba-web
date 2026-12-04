@@ -2,6 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { validateProductionConfig } = require('../src/config/db');
 const { signToken } = require('../src/middleware/auth');
+const { runSeed } = require('../src/db/seed');
 
 const productionConfig = {
   NODE_ENV: 'production',
@@ -24,6 +25,29 @@ function withEnvironment(values, callback) {
   }
   try {
     callback();
+  } finally {
+    for (const key of Object.keys(values)) {
+      if (previous[key] === undefined) {
+        delete process.env[key];
+      } else {
+        process.env[key] = previous[key];
+      }
+    }
+  }
+}
+
+async function withEnvironmentAsync(values, callback) {
+  const previous = {};
+  for (const key of Object.keys(values)) {
+    previous[key] = process.env[key];
+    if (values[key] === undefined) {
+      delete process.env[key];
+    } else {
+      process.env[key] = values[key];
+    }
+  }
+  try {
+    await callback();
   } finally {
     for (const key of Object.keys(values)) {
       if (previous[key] === undefined) {
@@ -68,5 +92,19 @@ test('production configuration rejects weak admin passwords and unsafe CORS orig
 test('JWT signing does not fall back to the development key in production', () => {
   withEnvironment({ NODE_ENV: 'production', JWT_SECRET: undefined }, () => {
     assert.throws(() => signToken({ id: 'test' }), /JWT_SECRET/);
+  });
+});
+
+test('demo seeding rejects production and requires configured local passwords', async () => {
+  await withEnvironmentAsync({ NODE_ENV: 'production' }, async () => {
+    await assert.rejects(runSeed(), /disabled in production/);
+  });
+
+  await withEnvironmentAsync({
+    NODE_ENV: 'development',
+    DEMO_USER_PASSWORD: undefined,
+    DEMO_MECHANIC_PASSWORD: undefined
+  }, async () => {
+    await assert.rejects(runSeed(), /DEMO_USER_PASSWORD and DEMO_MECHANIC_PASSWORD/);
   });
 });
