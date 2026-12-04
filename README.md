@@ -44,6 +44,14 @@ flowchart LR
 
 ---
 
+## Languages, Frameworks & Applications
+
+- **Languages:** JavaScript (Node.js and React JSX), HTML, CSS, and JSON. MongoDB data is accessed through Mongoose.
+- **Frameworks and libraries:** React 18, Vite 6, Express 4, Mongoose 8, and Socket.IO 4.
+- **Applications needed to run locally:** Node.js 22 with npm, MongoDB 7 or a MongoDB Atlas cluster, and a modern web browser. Visual Studio Code is an optional editor; the parent folder contains `ORVBA.code-workspace`, configured to open only this code repository and hide generated or private folders. Use diagrams.net / Draw.io only if editing the diagrams.
+
+The public HTTPS deployment is **not configured**. Localhost is for development only; the app becomes public only after a managed MongoDB database and a hosting service are configured with valid secrets and an HTTPS origin.
+
 ## Entity-Relationship Overview (11 Collections)
 
 ```mermaid
@@ -74,7 +82,7 @@ Open these `.drawio` files with diagrams.net / Draw.io:
 
 ---
 
-## Local Setup, Database Restore, Seeding & Testing
+## Run Locally, Restore the Database, Seed & Test
 
 1. **Ensure MongoDB** is running on `127.0.0.1:27017` for local development.
 2. **Install dependencies**:
@@ -109,6 +117,8 @@ Open these `.drawio` files with diagrams.net / Draw.io:
    ```
 
 ---
+
+For frontend hot reload during development, run `npm start` in one terminal and `npm run dev:client` in another; open `http://localhost:5173`. To run the built production frontend locally, use `npm run build` followed by `npm start`, then open `http://localhost:3000`.
 
 ## Cloud Deployment (Render / Railway + MongoDB Atlas)
 
