@@ -1,0 +1,113 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ORVBA Full-Stack Capstone API",
+    "version": "3.0.0",
+    "description": "On Road Vehicle Breakdown Assistance REST & Real-Time WebSocket API with Role-Based Access Control (User, Mechanic, Admin), Refresh Token Rotation, Broadcast First-Accept-Wins Dispatch, Chat, File Uploads, Invoices/Payments, and Background Jobs."
+  },
+  "servers": [
+    { "url": "/api/v1", "description": "Version 1 API" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/categories": {
+      "get": {
+        "summary": "List active roadside service categories",
+        "responses": { "200": { "description": "Active service categories" } }
+      }
+    },
+    "/uploads": {
+      "post": {
+        "summary": "Upload breakdown or workshop proof image",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Attachment created" }, "400": { "description": "Invalid file" } }
+      }
+    },
+    "/user/auth/register": {
+      "post": {
+        "summary": "Register Vehicle Owner account",
+        "responses": { "201": { "description": "User registered with access + refresh tokens" } }
+      }
+    },
+    "/user/auth/login": {
+      "post": {
+        "summary": "Login as Vehicle Owner",
+        "responses": { "200": { "description": "Authenticated with access + refresh tokens" } }
+      }
+    },
+    "/user/auth/refresh": {
+      "post": {
+        "summary": "Rotate User refresh token",
+        "responses": { "200": { "description": "New token pair issued" }, "401": { "description": "Invalid refresh token" } }
+      }
+    },
+    "/user/requests/broadcast": {
+      "post": {
+        "summary": "Broadcast breakdown request to all nearby online mechanics",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Broadcast created and emitted via WebSockets" } }
+      }
+    },
+    "/user/requests/direct": {
+      "post": {
+        "summary": "Send direct request to a selected mechanic",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Direct request sent" } }
+      }
+    },
+    "/user/requests/{id}/messages": {
+      "get": { "summary": "Get live chat history for a request", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Messages list" } } },
+      "post": { "summary": "Send real-time chat message", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Message sent" } } }
+    },
+    "/user/payments/{id}/pay": {
+      "post": {
+        "summary": "Pay mechanic service invoice",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Payment completed" } }
+      }
+    },
+    "/mechanic/broadcasts": {
+      "get": {
+        "summary": "Get nearby pending broadcast requests",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Open broadcasts" } }
+      }
+    },
+    "/mechanic/broadcasts/{id}/accept": {
+      "post": {
+        "summary": "Atomically claim a broadcast request (first-to-accept wins)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Claimed and removed from others" }, "409": { "description": "Already claimed" } }
+      }
+    },
+    "/mechanic/requests/{id}/invoice": {
+      "post": {
+        "summary": "Issue or update service invoice for a request",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Invoice created" } }
+      }
+    },
+    "/admin/overview": {
+      "get": {
+        "summary": "Get KPI totals and chart aggregation datasets",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Overview & chart metrics" } }
+      }
+    },
+    "/admin/jobs/run": {
+      "post": {
+        "summary": "Trigger background worker job manually",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Job completed and logged" } }
+      }
+    }
+  }
+}
