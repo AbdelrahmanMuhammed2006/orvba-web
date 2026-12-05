@@ -87,7 +87,7 @@ test('startup configuration requires a strong JWT secret and administrator crede
 });
 
 test('CORS allowlists require HTTPS and match origins exactly', () => {
-  assert.deepEqual(parseCorsOrigins('https://orvba.example.com', 'production'), ['https://orvba.example.com']);
+  assert.deepEqual(parseCorsOrigins('https://orvba.example.com', 'production', {}), ['https://orvba.example.com']);
   for (const origin of ['*', 'https://orvba.example.com/path', 'http://orvba.example.com']) {
     assert.throws(() => parseCorsOrigins(origin, 'production'));
   }
