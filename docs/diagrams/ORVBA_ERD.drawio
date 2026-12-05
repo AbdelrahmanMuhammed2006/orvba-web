@@ -1,31 +1,298 @@
-<mxfile host="app.diagrams.net" modified="2026-12-04T20:00:00.000Z" agent="Copilot" version="24.7.17" type="device">
-  <diagram id="orvba-erd" name="MongoDB ERD">
-    <mxGraphModel dx="1169" dy="827" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-05T00:00:00.000Z" agent="ORVBA report generator" version="24.7.17" type="device">
+  <diagram id="ORVBA__Core_Request_Data_Model" name="ORVBA | Core Request Data Model">
+    <mxGraphModel dx="1700" dy="1190" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1190" math="0" shadow="0">
       <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <mxCell id="user" value="User&lt;br&gt;_id, profile, auth" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="90" width="190" height="80" as="geometry"/></mxCell>
-        <mxCell id="mechanic" value="Mechanic&lt;br&gt;_id, status, location" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="470" y="90" width="190" height="80" as="geometry"/></mxCell>
-        <mxCell id="category" value="ServiceCategory&lt;br&gt;_id, name, active" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="900" y="90" width="210" height="80" as="geometry"/></mxCell>
-        <mxCell id="request" value="Request&lt;br&gt;_id, status, type&lt;br&gt;userId, mechanicId, categoryId" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="470" y="330" width="220" height="100" as="geometry"/></mxCell>
-        <mxCell id="message" value="Message&lt;br&gt;requestId, sender, body" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="340" width="190" height="80" as="geometry"/></mxCell>
-        <mxCell id="attachment" value="Attachment&lt;br&gt;requestId, uploader, file metadata" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="250" y="340" width="190" height="80" as="geometry"/></mxCell>
-        <mxCell id="payment" value="Payment&lt;br&gt;requestId, invoice, status" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="740" y="340" width="190" height="80" as="geometry"/></mxCell>
-        <mxCell id="feedback" value="Feedback&lt;br&gt;sender, role, message" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="590" width="190" height="80" as="geometry"/></mxCell>
-        <mxCell id="refresh" value="RefreshToken&lt;br&gt;subject, hash, expiry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="250" y="590" width="190" height="80" as="geometry"/></mxCell>
-        <mxCell id="admin" value="Admin&lt;br&gt;username, password hash" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="470" y="590" width="190" height="80" as="geometry"/></mxCell>
-        <mxCell id="joblog" value="JobLog&lt;br&gt;type, status, run summary" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="740" y="590" width="190" height="80" as="geometry"/></mxCell>
-        <mxCell id="r1" value="1:N creates" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="user" target="request"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="r2" value="1:N assigned" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="mechanic" target="request"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="r3" value="N:M offers" style="endArrow=block;startArrow=block;html=1;rounded=0;" edge="1" parent="1" source="mechanic" target="category"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="r4" value="1:N categorizes" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="category" target="request"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="r5" value="1:N" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="request" target="message"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="r6" value="1:N" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="request" target="attachment"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="r7" value="1:1" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="request" target="payment"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="r8" value="1:N author" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="user" target="feedback"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="r9" value="1:N tokens" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="user" target="refresh"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="r10" value="1:N audits" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="admin" target="joblog"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="note" value="Feedback and refresh-token subject references are role-aware / polymorphic." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#555555;" vertex="1" parent="1"><mxGeometry x="40" y="720" width="850" height="30" as="geometry"/></mxCell>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="ORVBA | Core Request Data Model" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#FFFFFF;fillColor=#19385D;strokeColor=#19385D;spacingLeft=28;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1700" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="page-subtitle" value="Solid arrows correspond to explicit Mongoose refs. Cardinality labels read source to target; these are document references, not SQL foreign keys." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#536477;fillColor=#FFFFFF;strokeColor=none;spacingLeft=28;" vertex="1" parent="1">
+          <mxGeometry x="0" y="86" width="1700" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="user-request" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="user" target="request">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="280" />
+              <mxPoint x="520" y="586" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mechanic-request" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="mechanic" target="request">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="430" />
+              <mxPoint x="890" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="category-request" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="category" target="request">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1180" y="280" />
+              <mxPoint x="1180" y="586" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mechanic-category" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="mechanic" target="category">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="request-message" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.65;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="request" target="message">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="663" />
+              <mxPoint x="520" y="830" />
+              <mxPoint x="360" y="830" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="request-attachment" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="request" target="attachment">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="820" />
+              <mxPoint x="610" y="820" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="request-payment" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=0.78;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="request" target="payment">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1002" y="820" />
+              <mxPoint x="1180" y="820" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="user" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FA;strokeColor=#245B91;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="190" width="300" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="user-title" value="USER" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#245B91;strokeColor=#245B91;" vertex="1" parent="1">
+          <mxGeometry x="81" y="191" width="298" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="user-body" value="Unique email + phone&#10;Profile, vehicle details&#10;Password/reset fields" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="88" y="239" width="284" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="mechanic" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#168A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="700" y="190" width="300" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="mechanic-title" value="MECHANIC" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#168A8A;strokeColor=#168A8A;" vertex="1" parent="1">
+          <mxGeometry x="701" y="191" width="298" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="mechanic-body" value="Unique email + phone&#10;Approval + availability&#10;categories[] references" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="708" y="239" width="284" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="category" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5DF;strokeColor=#C88816;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="190" width="300" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="category-title" value="SERVICE CATEGORY" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#C88816;strokeColor=#C88816;" vertex="1" parent="1">
+          <mxGeometry x="1321" y="191" width="298" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="category-body" value="Unique name + slug&#10;Active flag + estimate" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1328" y="239" width="284" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="request" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0ECFA;strokeColor=#7865A5;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="690" y="520" width="400" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="request-title" value="REQUEST" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#7865A5;strokeColor=#7865A5;" vertex="1" parent="1">
+          <mxGeometry x="691" y="521" width="398" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="request-body" value="Required userId; optional mechanicId/categoryId&#10;Direct or broadcast; status + urgency&#10;Location, coordinates, radius, expiry&#10;Indexes for dispatch and history" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="698" y="569" width="384" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="message" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FA;strokeColor=#245B91;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="900" width="300" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="message-title" value="MESSAGE" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#245B91;strokeColor=#245B91;" vertex="1" parent="1">
+          <mxGeometry x="61" y="901" width="298" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="message-body" value="Required requestId ref&#10;senderId + role (not a ref)&#10;Body limited to 1,000 chars" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="68" y="949" width="284" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="attachment" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FA;strokeColor=#245B91;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="450" y="900" width="320" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="attachment-title" value="ATTACHMENT" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#245B91;strokeColor=#245B91;" vertex="1" parent="1">
+          <mxGeometry x="451" y="901" width="318" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="attachment-body" value="Optional requestId ref&#10;Uploader ID + role (not a ref)&#10;Image metadata + URL" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="458" y="949" width="304" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="payment" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5DF;strokeColor=#C88816;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="900" width="360" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="payment-title" value="PAYMENT" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#C88816;strokeColor=#C88816;" vertex="1" parent="1">
+          <mxGeometry x="1001" y="901" width="358" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="payment-body" value="Unique required requestId ref&#10;Also required userId + mechanicId refs&#10;Amount + payment state&#10;No processor integration" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1008" y="949" width="344" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="mech-category-label" value="0..* ↔ 0..* categories[]" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="220" width="220" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="user-request-label" value="1 user → 0..* requests" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="430" y="250" width="190" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="mechanic-request-label" value="1 mechanic → 0..* requests" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="820" y="420" width="230" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="category-request-label" value="1 category → 0..* requests" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="390" width="220" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="request-message-label" value="1 request → 0..* messages" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="390" y="790" width="220" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="request-attachment-label" value="1 request → 0..* attachments" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="585" y="810" width="245" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="request-payment-label" value="1 request → 0..1 payment" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="800" width="210" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="ORVBA • Editable Draw.io source • Team 39" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12;fontColor=#536477;fillColor=#EFF3F7;strokeColor=none;spacingLeft=24;" vertex="1" parent="1">
+          <mxGeometry x="0" y="1148" width="1700" height="42" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="ORVBA__Payment_References" name="ORVBA | Payment References">
+    <mxGraphModel dx="1600" dy="930" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="930" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="ORVBA | Payment References" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#FFFFFF;fillColor=#19385D;strokeColor=#19385D;spacingLeft=28;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1600" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="page-subtitle" value="A focused relationship view of Payment.js. Each payment requires exactly one user, mechanic, and request reference." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#536477;fillColor=#FFFFFF;strokeColor=none;spacingLeft=28;" vertex="1" parent="1">
+          <mxGeometry x="0" y="86" width="1600" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="bill-user-edge" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="bill-user" target="bill-payment">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="260" y="530" />
+              <mxPoint x="600" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bill-request-edge" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="bill-request" target="bill-payment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bill-mechanic-edge" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="bill-mechanic" target="bill-payment">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1340" y="530" />
+              <mxPoint x="1000" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bill-user" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FA;strokeColor=#245B91;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="230" width="320" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="bill-user-title" value="USER" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#245B91;strokeColor=#245B91;" vertex="1" parent="1">
+          <mxGeometry x="101" y="231" width="318" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="bill-user-body" value="Payment.userId → User&#10;A user may have many payment records" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="108" y="279" width="304" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="bill-request" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0ECFA;strokeColor=#7865A5;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="640" y="230" width="320" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="bill-request-title" value="REQUEST" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#7865A5;strokeColor=#7865A5;" vertex="1" parent="1">
+          <mxGeometry x="641" y="231" width="318" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="bill-request-body" value="Payment.requestId → Request&#10;Unique index: at most one payment per request" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="648" y="279" width="304" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="bill-mechanic" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#168A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="230" width="320" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="bill-mechanic-title" value="MECHANIC" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#168A8A;strokeColor=#168A8A;" vertex="1" parent="1">
+          <mxGeometry x="1181" y="231" width="318" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="bill-mechanic-body" value="Payment.mechanicId → Mechanic&#10;A mechanic may have many payment records" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1188" y="279" width="304" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="bill-payment" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5DF;strokeColor=#C88816;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="640" y="620" width="320" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="bill-payment-title" value="PAYMENT" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#C88816;strokeColor=#C88816;" vertex="1" parent="1">
+          <mxGeometry x="641" y="621" width="318" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="bill-payment-body" value="Required refs: requestId, userId, mechanicId&#10;Unique requestId; amount ≥ 1&#10;Status: Pending / Paid / Refunded&#10;State record only; no gateway" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="648" y="669" width="304" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="bill-user-label" value="1 user → 0..* payments" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="185" y="515" width="205" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="bill-request-label" value="1 request → 0..1 payment" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="700" y="500" width="210" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="bill-mechanic-label" value="1 mechanic → 0..* payments" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="515" width="235" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="ORVBA • Editable Draw.io source • Team 39" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12;fontColor=#536477;fillColor=#EFF3F7;strokeColor=none;spacingLeft=24;" vertex="1" parent="1">
+          <mxGeometry x="0" y="888" width="1600" height="42" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="ORVBA__Supporting_Collections" name="ORVBA | Supporting Collections">
+    <mxGraphModel dx="1600" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="ORVBA | Supporting Collections" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#FFFFFF;fillColor=#19385D;strokeColor=#19385D;spacingLeft=28;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1600" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="page-subtitle" value="Standalone collections and role-scoped identifiers. No account-reference line is drawn where the Mongoose schema has no ref." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#536477;fillColor=#FFFFFF;strokeColor=none;spacingLeft=28;" vertex="1" parent="1">
+          <mxGeometry x="0" y="86" width="1600" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5DF;strokeColor=#C88816;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="200" width="320" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-title" value="ADMIN" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#C88816;strokeColor=#C88816;" vertex="1" parent="1">
+          <mxGeometry x="101" y="201" width="318" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-body" value="Unique username&#10;Password hash + display name&#10;Separate role collection" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="108" y="249" width="304" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="feedback" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#168A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="640" y="200" width="320" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="feedback-title" value="FEEDBACK" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#168A8A;strokeColor=#168A8A;" vertex="1" parent="1">
+          <mxGeometry x="641" y="201" width="318" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="feedback-body" value="senderId + senderRole&#10;No Mongoose ref to User/Mechanic&#10;Category + message" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="648" y="249" width="304" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="refresh" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F4F7;strokeColor=#5C6B7A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="530" width="420" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="refresh-title" value="REFRESH TOKEN" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#5C6B7A;strokeColor=#5C6B7A;" vertex="1" parent="1">
+          <mxGeometry x="101" y="531" width="418" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="refresh-body" value="subjectId + role (no Mongoose ref)&#10;Only token hash stored&#10;Rotation, expiry + revocation&#10;TTL index on expiresAt" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="108" y="579" width="404" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="joblog" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F4F7;strokeColor=#5C6B7A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="830" y="530" width="420" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="joblog-title" value="JOB LOG" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#5C6B7A;strokeColor=#5C6B7A;" vertex="1" parent="1">
+          <mxGeometry x="831" y="531" width="418" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="joblog-body" value="Job type + outcome + run time&#10;Processed count + summary/payload&#10;No account owner field" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="838" y="579" width="404" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="reference-note" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5DF;strokeColor=#C88816;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="600" y="790" width="850" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="reference-note-title" value="REFERENCE RULE" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#C88816;strokeColor=#C88816;" vertex="1" parent="1">
+          <mxGeometry x="601" y="791" width="848" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="reference-note-body" value="Role-scoped IDs: Feedback.senderId, RefreshToken.subjectId,&#10;Message.senderId, and Attachment.uploadedById have no Mongoose ref." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="608" y="839" width="834" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="ORVBA • Editable Draw.io source • Team 39" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12;fontColor=#536477;fillColor=#EFF3F7;strokeColor=none;spacingLeft=24;" vertex="1" parent="1">
+          <mxGeometry x="0" y="918" width="1600" height="42" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

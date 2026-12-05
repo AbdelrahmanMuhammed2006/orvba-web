@@ -1,32 +1,186 @@
-<mxfile host="app.diagrams.net" modified="2026-12-04T20:00:00.000Z" agent="Copilot" version="24.7.17" type="device">
-  <diagram id="orvba-workflow" name="Request Workflow">
-    <mxGraphModel dx="1169" dy="827" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-05T00:00:00.000Z" agent="ORVBA report generator" version="24.7.17" type="device">
+  <diagram id="ORVBA__Activity_Request_and_First_Acceptance" name="ORVBA | Activity: Request and First Acceptance">
+    <mxGraphModel dx="1800" dy="1640" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1640" math="0" shadow="0">
       <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <mxCell id="start" value="Owner signs in" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="470" y="30" width="200" height="55" as="geometry"/></mxCell>
-        <mxCell id="input" value="Enter location, issue, urgency, vehicle and category" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="450" y="115" width="240" height="60" as="geometry"/></mxCell>
-        <mxCell id="persist" value="API validates and stores Request in MongoDB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1"><mxGeometry x="450" y="205" width="240" height="60" as="geometry"/></mxCell>
-        <mxCell id="decision" value="Dispatch type?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="485" y="300" width="170" height="90" as="geometry"/></mxCell>
-        <mxCell id="direct" value="Direct request to selected mechanic" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" vertex="1" parent="1"><mxGeometry x="140" y="315" width="220" height="60" as="geometry"/></mxCell>
-        <mxCell id="broadcast" value="Broadcast to eligible nearby mechanics via Socket.IO" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" vertex="1" parent="1"><mxGeometry x="780" y="315" width="250" height="60" as="geometry"/></mxCell>
-        <mxCell id="accept" value="Mechanic accepts eligible request" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1"><mxGeometry x="780" y="420" width="250" height="60" as="geometry"/></mxCell>
-        <mxCell id="atomic" value="Atomic first-accept-wins update&lt;br&gt;One mechanic is assigned" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="450" y="520" width="240" height="70" as="geometry"/></mxCell>
-        <mxCell id="conflict" value="Competing accepts receive HTTP 409; job disappears from other feeds" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1"><mxGeometry x="790" y="535" width="250" height="70" as="geometry"/></mxCell>
-        <mxCell id="service" value="Chat, job status, attachment and invoice" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="450" y="630" width="240" height="60" as="geometry"/></mxCell>
-        <mxCell id="finish" value="Owner records payment state and feedback" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" vertex="1" parent="1"><mxGeometry x="450" y="730" width="240" height="60" as="geometry"/></mxCell>
-        <mxCell id="admin" value="Admin reviews mechanics, manages categories and monitors activity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1"><mxGeometry x="45" y="535" width="260" height="70" as="geometry"/></mxCell>
-        <mxCell id="a1" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="start" target="input"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="a2" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="input" target="persist"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="a3" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="persist" target="decision"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="a4" value="Direct" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="decision" target="direct"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="a5" value="Broadcast" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="decision" target="broadcast"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="a6" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="broadcast" target="accept"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="a7" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="accept" target="atomic"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="a8" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="direct" target="atomic"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="a9" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="atomic" target="service"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="a10" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="atomic" target="conflict"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <mxCell id="a11" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="service" target="finish"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="ORVBA | Activity: Request and First Acceptance" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#FFFFFF;fillColor=#19385D;strokeColor=#19385D;spacingLeft=28;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1800" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="page-subtitle" value="UML activity notation: filled initial node, action nodes, decision diamonds, guarded branches, directional control flow, and final node." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#536477;fillColor=#FFFFFF;strokeColor=none;spacingLeft=28;" vertex="1" parent="1">
+          <mxGeometry x="0" y="86" width="1800" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="start-submit" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="submit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="submit-persist" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="submit" target="persist">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="persist-mode" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="persist" target="mode">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mode-direct" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.55;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="mode" target="direct">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="630" y="655" />
+              <mxPoint x="630" y="835" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mode-broadcast" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.55;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="mode" target="broadcast">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="655" />
+              <mxPoint x="1120" y="835" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="broadcast-accept" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="broadcast" target="accept">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="accept-atomic" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="accept" target="atomic">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="atomic-claimed" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="atomic" target="claimed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="direct-assigned" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="direct" target="assigned">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="835" />
+              <mxPoint x="640" y="1377" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="won-assigned" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.78;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="claimed" target="assigned">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1540" y="1255" />
+              <mxPoint x="1080" y="1255" />
+              <mxPoint x="1080" y="1377" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lost-conflict" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="claimed" target="conflict">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1615" y="1270" />
+              <mxPoint x="1505" y="1270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assigned-complete" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="assigned" target="complete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="start" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1F2937;strokeColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="850" y="150" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="submit" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FA;strokeColor=#245B91;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="690" y="250" width="365" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="submit-title" value="OWNER ACTION" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#245B91;strokeColor=#245B91;" vertex="1" parent="1">
+          <mxGeometry x="691" y="251" width="363" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="submit-body" value="Enter issue, location, category,&#10;urgency, radius, and optional photo" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="698" y="299" width="349" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="persist" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#168A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="690" y="420" width="365" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="persist-title" value="SYSTEM ACTION" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#168A8A;strokeColor=#168A8A;" vertex="1" parent="1">
+          <mxGeometry x="691" y="421" width="363" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="persist-body" value="Validate request and persist&#10;status = Pending" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="698" y="469" width="349" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="mode" value="Request&#10;mode?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#EAF2FA;strokeColor=#245B91;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="790" y="585" width="165" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="direct" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5DF;strokeColor=#C88816;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="250" y="780" width="365" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="direct-title" value="DIRECT PATH" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#C88816;strokeColor=#C88816;" vertex="1" parent="1">
+          <mxGeometry x="251" y="781" width="363" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="direct-body" value="Link request to the&#10;owner-selected mechanic" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="258" y="829" width="349" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="broadcast" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0ECFA;strokeColor=#7865A5;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="780" width="390" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="broadcast-title" value="BROADCAST PATH" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#7865A5;strokeColor=#7865A5;" vertex="1" parent="1">
+          <mxGeometry x="1121" y="781" width="388" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="broadcast-body" value="Match available mechanics;&#10;send eligible request offer" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1128" y="829" width="374" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="accept" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FA;strokeColor=#245B91;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="955" width="390" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="accept-title" value="MECHANIC ACTION" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#245B91;strokeColor=#245B91;" vertex="1" parent="1">
+          <mxGeometry x="1121" y="956" width="388" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="accept-body" value="Mechanic accepts the broadcast offer" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1128" y="1004" width="374" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="atomic" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#168A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="1120" width="390" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="atomic-title" value="DATABASE ACTION" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#168A8A;strokeColor=#168A8A;" vertex="1" parent="1">
+          <mxGeometry x="1121" y="1121" width="388" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="atomic-body" value="Conditional update claims only&#10;if request is still Pending" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1128" y="1169" width="374" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="claimed" value="Claim&#10;won?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#EAF2FA;strokeColor=#245B91;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1540" y="1115" width="150" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="assigned" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FA;strokeColor=#245B91;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="610" y="1320" width="420" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="assigned-title" value="ASSIGNED REQUEST" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#245B91;strokeColor=#245B91;" vertex="1" parent="1">
+          <mxGeometry x="611" y="1321" width="418" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="assigned-body" value="Continue status updates, chat,&#10;invoice record, and owner feedback" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="618" y="1369" width="404" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="conflict" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCECEC;strokeColor=#B94949;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1325" y="1320" width="360" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="conflict-title" value="COMPETING ACCEPT" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#B94949;strokeColor=#B94949;" vertex="1" parent="1">
+          <mxGeometry x="1326" y="1321" width="358" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="conflict-body" value="Return HTTP 409; another mechanic&#10;already claimed the request" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1333" y="1369" width="344" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="complete" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="800" y="1515" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="complete-inner" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1F2937;strokeColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="812" y="1527" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="direct-guard" value="[direct]" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="610" y="635" width="100" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="broadcast-guard" value="[broadcast]" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="980" y="635" width="130" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="notify-label" value="eligible offer" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="915" width="140" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="accept-label" value="accept request" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="1075" width="140" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="won-guard" value="[claimed]" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="1238" width="110" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="lost-guard" value="[already claimed]" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="1250" width="165" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="ORVBA • Editable Draw.io source • Team 39" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12;fontColor=#536477;fillColor=#EFF3F7;strokeColor=none;spacingLeft=24;" vertex="1" parent="1">
+          <mxGeometry x="0" y="1598" width="1800" height="42" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

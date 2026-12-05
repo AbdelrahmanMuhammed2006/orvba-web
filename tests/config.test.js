@@ -91,9 +91,53 @@ test('CORS allowlists require HTTPS and match origins exactly', () => {
   for (const origin of ['*', 'https://orvba.example.com/path', 'http://orvba.example.com']) {
     assert.throws(() => parseCorsOrigins(origin, 'production'));
   }
+  assert.deepEqual(
+    parseCorsOrigins('https://orvba.example.com', 'production', { CODESPACES: 'true' }),
+    ['https://orvba.example.com', 'http://localhost:3000']
+  );
+  const nonCodespacesOrigins = parseCorsOrigins('https://orvba.example.com', 'production', {});
+  assert.deepEqual(nonCodespacesOrigins, ['https://orvba.example.com']);
+  assert.equal(isAllowedCorsOrigin('http://localhost:3000', new Set(nonCodespacesOrigins)), false);
+  assert.equal(
+    isAllowedCorsOrigin(
+      'http://localhost:3000',
+      new Set(parseCorsOrigins('https://orvba.example.com', 'production', { CODESPACES: 'true' }))
+    ),
+    true
+  );
+  assert.deepEqual(
+    parseCorsOrigins('https://orvba.example.com,http://localhost:3000', 'production', { CODESPACES: 'true' }),
+    ['https://orvba.example.com', 'http://localhost:3000']
+  );
+  for (const [origin, environment] of [
+    ['http://localhost:3001', { CODESPACES: 'true' }],
+    ['http://localhost', { CODESPACES: 'true' }],
+    ['http://example.com', { CODESPACES: 'true' }]
+  ]) {
+    assert.throws(() => parseCorsOrigins(origin, 'production', environment));
+  }
+  assert.throws(() => parseCorsOrigins('http://localhost:3000', 'production', {}));
+  assert.throws(() => parseCorsOrigins('http://localhost:3000', 'production', { CODESPACES: 'false' }));
   assert.deepEqual(parseCorsOrigins('http://localhost:3000', 'development'), ['http://localhost:3000']);
   assert.equal(isAllowedCorsOrigin('https://orvba.example.com', new Set(['https://orvba.example.com'])), true);
   assert.equal(isAllowedCorsOrigin('https://orvba.example.com.evil.test', new Set(['https://orvba.example.com'])), false);
+});
+
+test('runtime config allows the forwarded loopback origin only in Codespaces', async () => {
+  const codespacesConfig = {
+    ...productionConfig,
+    CORS_ORIGINS: 'https://orvba.example.com',
+    CODESPACES: 'true'
+  };
+  await assert.doesNotReject(() => validateRuntimeConfig(codespacesConfig, { resolveMongoDns: false }));
+  await assert.rejects(
+    validateRuntimeConfig({
+      ...codespacesConfig,
+      CORS_ORIGINS: 'https://orvba.example.com,http://localhost:3000',
+      CODESPACES: undefined
+    }, { resolveMongoDns: false }),
+    /CORS_ORIGINS entries must use HTTPS/
+  );
 });
 
 test('production MongoDB validation rejects local, reserved, and private addresses', async () => {

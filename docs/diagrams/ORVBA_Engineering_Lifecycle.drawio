@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-05T00:00:00.000Z" agent="ORVBA report generator" version="24.7.17" type="device">
+  <diagram id="ORVBA__Engineering_Lifecycle_and_Course_Alignment" name="ORVBA | Engineering Lifecycle and Course Alignment">
+    <mxGraphModel dx="1800" dy="890" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="890" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="ORVBA | Engineering Lifecycle and Course Alignment" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#FFFFFF;fillColor=#19385D;strokeColor=#19385D;spacingLeft=28;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1800" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="page-subtitle" value="Course concepts mapped to actual ORVBA artifacts. This is a traceability view, not evidence of a particular team methodology or sign-off." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#536477;fillColor=#FFFFFF;strokeColor=none;spacingLeft=28;" vertex="1" parent="1">
+          <mxGeometry x="0" y="86" width="1800" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="req-model" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="phase-req" target="phase-model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="model-design" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="phase-model" target="phase-design">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="design-build" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="phase-design" target="phase-build">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="build-test" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="phase-build" target="phase-test">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="test-release" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="phase-test" target="phase-release">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="feedback" value="" style="edgeStyle=none;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7865A5;strokeWidth=2;endArrow=open;endFill=0;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1490" y="610" as="sourcePoint" />
+            <mxPoint x="190" y="610" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1490" y="630" />
+              <mxPoint x="190" y="630" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phase-req" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FA;strokeColor=#245B91;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="70" y="220" width="245" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="phase-req-title" value="1. SPECIFY" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#245B91;strokeColor=#245B91;" vertex="1" parent="1">
+          <mxGeometry x="71" y="221" width="243" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="phase-req-body" value="Course: Lectures 1-3;&#10;Tutorials 1-2&#10;&#10;Stakeholders + FR/NFR&#10;Scope and acceptance evidence&#10;&#10;ORVBA: report matrix&#10;Gaps: official rubric and&#10;stakeholder sign-off" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="78" y="269" width="229" height="305" as="geometry" />
+        </mxCell>
+        <mxCell id="phase-model" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0ECFA;strokeColor=#7865A5;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="355" y="220" width="245" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="phase-model-title" value="2. MODEL" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#7865A5;strokeColor=#7865A5;" vertex="1" parent="1">
+          <mxGeometry x="356" y="221" width="243" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="phase-model-body" value="Course: Lecture 4;&#10;Lectures 5-7; Tutorials 3-5&#10;&#10;Use cases, activity flow,&#10;entity relationships,&#10;cardinalities, sequence&#10;&#10;ORVBA: editable Draw.io set" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="363" y="269" width="229" height="305" as="geometry" />
+        </mxCell>
+        <mxCell id="phase-design" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#168A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="640" y="220" width="245" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="phase-design-title" value="3. DESIGN" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#168A8A;strokeColor=#168A8A;" vertex="1" parent="1">
+          <mxGeometry x="641" y="221" width="243" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="phase-design-body" value="Course: Lecture 8;&#10;Architecture patterns&#10;&#10;Client-server components,&#10;responsibilities, interfaces,&#10;and data flow&#10;&#10;ORVBA: React + Express +&#10;services + MongoDB" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="648" y="269" width="229" height="305" as="geometry" />
+        </mxCell>
+        <mxCell id="phase-build" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5DF;strokeColor=#C88816;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="925" y="220" width="245" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="phase-build-title" value="4. IMPLEMENT" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#C88816;strokeColor=#C88816;" vertex="1" parent="1">
+          <mxGeometry x="926" y="221" width="243" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="phase-build-body" value="Course: UML-to-Code;&#10;Lecture 9 patterns&#10;&#10;Map responsibilities to&#10;modules, routes, models,&#10;state transitions&#10;&#10;ORVBA: JS/JSX + Mongoose" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="933" y="269" width="229" height="305" as="geometry" />
+        </mxCell>
+        <mxCell id="phase-test" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCECEC;strokeColor=#B94949;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="220" width="245" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="phase-test-title" value="5. VERIFY" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#B94949;strokeColor=#B94949;" vertex="1" parent="1">
+          <mxGeometry x="1211" y="221" width="243" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="phase-test-body" value="Course: Lectures 10-11&#10;&#10;Black-box/integration tests,&#10;role checks, limits, race&#10;conditions, build&#10;&#10;ORVBA: 20 app + 7 config&#10;tests defined; current local&#10;MongoDB suite unavailable" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1218" y="269" width="229" height="305" as="geometry" />
+        </mxCell>
+        <mxCell id="phase-release" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F4F7;strokeColor=#5C6B7A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="220" width="245" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="phase-release-title" value="6. DEPLOY / EVOLVE" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#5C6B7A;strokeColor=#5C6B7A;" vertex="1" parent="1">
+          <mxGeometry x="1496" y="221" width="243" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="phase-release-body" value="Course: process evolution&#10;&#10;CI, deployment, monitoring,&#10;feedback, refinement&#10;&#10;ORVBA: Render/Atlas setup&#10;is documented, not live;&#10;fix remaining risks" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1503" y="269" width="229" height="305" as="geometry" />
+        </mxCell>
+        <mxCell id="systems-note" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F4F7;strokeColor=#5C6B7A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="210" y="660" width="1380" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="systems-note-title" value="COURSE SCOPE BOUNDARY" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#5C6B7A;strokeColor=#5C6B7A;" vertex="1" parent="1">
+          <mxGeometry x="211" y="661" width="1378" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="systems-note-body" value="The attached C/Linux systems-programming lectures/tutorials cover file I/O, processes/IPC, sockets/event loops, and threads. They are separate from this Node.js web project and are not represented as implemented features." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="218" y="709" width="1364" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="refine-label" value="feedback refines requirements" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="690" y="610" width="275" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="ORVBA • Editable Draw.io source • Team 39" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12;fontColor=#536477;fillColor=#EFF3F7;strokeColor=none;spacingLeft=24;" vertex="1" parent="1">
+          <mxGeometry x="0" y="848" width="1800" height="42" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

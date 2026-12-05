@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-05T00:00:00.000Z" agent="ORVBA report generator" version="24.7.17" type="device">
+  <diagram id="ORVBA__Role_Use_Cases" name="ORVBA | Role Use Cases">
+    <mxGraphModel dx="1700" dy="1120" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1120" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="ORVBA | Role Use Cases" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#FFFFFF;fillColor=#19385D;strokeColor=#19385D;spacingLeft=28;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1700" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="page-subtitle" value="Use cases state actor goals inside the system boundary. Association lines are intentionally unlabelled and have no direction arrow." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#536477;fillColor=#FFFFFF;strokeColor=none;spacingLeft=28;" vertex="1" parent="1">
+          <mxGeometry x="0" y="86" width="1700" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="system-boundary" value="ORVBA WEB APPLICATION" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#5C6B7A;strokeWidth=2;dashed=1;fontSize=18;fontStyle=1;verticalAlign=top;spacingTop=8;align=left;" vertex="1" parent="1">
+          <mxGeometry x="330" y="155" width="1290" height="850" as="geometry" />
+        </mxCell>
+        <mxCell id="owner-request-link" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=none;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="owner-actor" target="uc-owner-request">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="330" />
+              <mxPoint x="360" y="312" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="owner-service-link" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=none;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="owner-actor" target="uc-owner-service">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="330" />
+              <mxPoint x="360" y="430" />
+              <mxPoint x="980" y="430" />
+              <mxPoint x="980" y="312" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mechanic-job-link" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=none;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="mechanic-actor" target="uc-mechanic-job">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="590" />
+              <mxPoint x="360" y="572" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mechanic-chat-link" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=none;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="mechanic-actor" target="uc-mechanic-chat">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="590" />
+              <mxPoint x="360" y="680" />
+              <mxPoint x="980" y="680" />
+              <mxPoint x="980" y="572" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="admin-manage-link" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=none;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="admin-actor" target="uc-admin-manage">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="850" />
+              <mxPoint x="360" y="832" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="admin-review-link" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=none;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="admin-actor" target="uc-admin-review">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="850" />
+              <mxPoint x="360" y="750" />
+              <mxPoint x="980" y="750" />
+              <mxPoint x="980" y="832" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="owner-actor" value="Vehicle owner" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="75" y="265" width="145" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="mechanic-actor" value="Mechanic" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="75" y="525" width="145" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-actor" value="Administrator" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="75" y="785" width="145" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-owner-request" value="Create assistance request" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF2FA;strokeColor=#245B91;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="465" y="250" width="360" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-owner-service" value="Follow service and communicate" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF2FA;strokeColor=#245B91;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="250" width="470" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-mechanic-job" value="Accept work and update job" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#168A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="465" y="510" width="360" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-mechanic-chat" value="Chat and submit invoice" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#168A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="510" width="470" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-admin-manage" value="Manage mechanics and categories" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF5DF;strokeColor=#C88816;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="465" y="770" width="360" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-admin-review" value="Review records and analytics" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF5DF;strokeColor=#C88816;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="770" width="470" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="auth-note" value="Users authenticate; protected routes are also enforced by backend role middleware." style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="465" y="930" width="1015" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="ORVBA • Editable Draw.io source • Team 39" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12;fontColor=#536477;fillColor=#EFF3F7;strokeColor=none;spacingLeft=24;" vertex="1" parent="1">
+          <mxGeometry x="0" y="1078" width="1700" height="42" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

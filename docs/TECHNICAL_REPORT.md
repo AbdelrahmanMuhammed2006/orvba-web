@@ -1,35 +1,33 @@
-# ORVBA Technical Specification & Capstone Report
+# ORVBA Technical Report
 
-## 1. Software Requirements Specification (SRS)
-- **Domain**: Real-Time On Road Vehicle Breakdown Assistance (ORVBA) multi-role dispatch platform.
-- **Roles**:
-  - **Vehicle Owner (`user`)**: Register/login, broadcast roadside emergencies to all nearby mechanics (with GPS coordinates, radius, service category, and breakdown photo upload), optionally search & select a specific mechanic, chat live via WebSockets, pay invoices, and rate completed repairs.
-  - **Mechanic (`mechanic`)**: Register with workshop location & service categories, undergo Admin verification, toggle Online/Offline availability, receive real-time nearby broadcast jobs (atomic first-accept-wins), chat live with drivers, progress job lifecycle, and issue invoices.
-  - **Administrator (`admin`)**: View KPI metrics and interactive Chart.js analytics, approve/block mechanics, manage service categories, inspect paginated requests/users/payments, moderate feedback, trigger background jobs, and rotate admin credentials.
+The full, evidence-based technical report is maintained in:
 
-## 2. Backend & Database Architecture
-- **API Versioning**: All endpoints served under `/api/v1/...`, documented via OpenAPI 3.0 at `/api/v1/docs`.
-- **Database Schema (11 Collections)**:
-  1. `Admin`
-  2. `User`
-  3. `Mechanic` (M:N with `ServiceCategory`)
-  4. `ServiceCategory`
-  5. `Request` (1:N from `User`, `Mechanic`, `ServiceCategory`; M:N `targetMechanicIds` & `declinedBy`)
-  6. `Message` (1:N from `Request`)
-  7. `Attachment` (1:N from `Request`)
-  8. `Payment` (1:1 per `Request`)
-  9. `Feedback`
-  10. `RefreshToken` (TTL-indexed rotating refresh tokens)
-  11. `JobLog` (background worker execution audit)
-- **Atomic First-Accept-Wins Concurrency Control**:
-  `Request.findOneAndUpdate({ _id, requestType: 'broadcast', status: 'Pending', mechanicId: null }, ...)` prevents double-assignment under simultaneous mechanic accepts; losing requests return HTTP `409 Conflict` while Socket.IO removes the job from all other mechanics' screens.
+- Editable Markdown: [`ORVBA_Project_Report.md`](ORVBA_Project_Report.md)
+- PDF report: [`ORVBA_Project_Report.pdf`](ORVBA_Project_Report.pdf)
+- Editable Draw.io diagrams and PNG exports: [`diagrams/`](diagrams/)
 
-## 3. OWASP Top 10 & Security Controls
-- **Password Security**: `bcryptjs` salted hashing.
-- **JWT & Refresh Token Rotation**: Short-lived access JWTs paired with SHA-256 hashed rotating `RefreshToken` records; reuse of a revoked token invalidates the subject's token family.
-- **Injection & XSS Protection**: Recursive `$`/`.` operator sanitization middleware (`sanitizeInput`), Mongoose strict schema validation, and Helmet security headers.
-- **CORS & Rate Limiting**: Configurable `CORS_ORIGINS` allowlist and `express-rate-limit` protecting `/api` and `/auth/*` endpoints.
+## Verified snapshot — 2026-12-05
 
-## 4. Automated Testing & CI/CD
-- Executed via `npm test` (`tests/app.test.js`) covering 18+ integration, concurrency, RBAC, pagination, upload, chat, payment, security, and built-SPA routing scenarios.
-- Automated GitHub Actions workflow (`.github/workflows/ci-cd.yml`) validates build, migrations, and tests on every push and pull request.
+- Production URL: [https://orvba-web.onrender.com](https://orvba-web.onrender.com).
+- `/api/health` and `/api/v1/health` returned HTTP 200 and reported `database: connected`. The checks establish connectivity at that time, not complete role-flow acceptance or database inventory.
+- A current read-only recheck again returned HTTP 200 from both health endpoints and the OpenAPI endpoint; the live OpenAPI document still advertises `/api/v1` as its server base.
+- The source contains 11 Mongoose models, 60 versioned Express route registrations, 23 declared schema indexes, and an OpenAPI inventory covering the routes plus health/documentation paths. Eleven default `_id` indexes make 34 total indexes the schema-level expectation for 11 collections; live Atlas counts were not directly queried.
+- OpenAPI field-level request/response schemas and error examples remain partial. The corrected production/local server list in the checked-in source is not deployed; a release is required to change the live `/api/v1/openapi.json`.
+- `npm run build` passes. The 7 runtime/config, 2 OpenAPI contract, and 2 security tests pass locally. The 20 MongoDB-backed integration scenarios cannot run on this machine because MongoDB is unavailable at `127.0.0.1:27017`.
+- Targeted upgrades to Nodemailer and React Router plus a patched `ws` override reduced `npm audit` findings to zero across production and development dependencies.
+- GitHub Actions status for the current uncommitted changes could not be verified using the available GitHub CLI access.
+- The local Render blueprint now describes a Docker service and private runtime secrets. Dashboard settings were not inspected; the blueprint change is not deployed.
+
+## Scope and known gaps
+
+The application has user, mechanic, and administrator portals, REST endpoints, realtime messaging/events, broadcast dispatch, uploads, invoice/payment-state records, and background jobs. Passwords are hashed; account password values, MongoDB URIs, and JWT secrets are deliberately excluded from tracked files and documentation.
+
+No independent WCAG audit, security penetration test, production workflow test with accounts, live database inventory query, durable upload-store validation, SMTP verification, or payment processor integration was performed. The screenshots are static interface evidence, not proof of responsive or accessible acceptance. The API route list is complete, but some request/response schemas remain generic. See the full report's requirements matrix for unresolved compliance work.
+
+Rebuild the PDF after editing its Markdown source:
+
+```powershell
+python .\docs\build_report.py
+```
+
+The builder creates `docs/ORVBA_Project_Report.pdf` and copies the same bytes to the project root as `ORVBA_Project_Report.pdf`.

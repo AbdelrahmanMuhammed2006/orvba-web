@@ -42,11 +42,21 @@ async function handleOtpRequest(Model, email) {
     return { status: 404, body: { message: 'Email address not found for this account type.' } };
   }
   const otp = generateOtp();
-  account.resetToken = otp;
+  account.resetToken = crypto.createHash('sha256').update(otp).digest('hex');
   account.tokenExpiry = new Date(Date.now() + 15 * 60 * 1000);
   await account.save();
 
   const mailResult = await sendOtpEmail(account.email, account.name, otp);
+  if (!mailResult.sent && process.env.NODE_ENV === 'production') {
+    account.resetToken = null;
+    account.tokenExpiry = null;
+    await account.save();
+    return {
+      status: 503,
+      body: { message: 'Password reset is temporarily unavailable.' }
+    };
+  }
+
   return {
     status: 200,
     body: {
@@ -54,7 +64,7 @@ async function handleOtpRequest(Model, email) {
         ? 'A 6-digit OTP code has been sent to your email.'
         : 'A 6-digit OTP code has been generated.',
       emailSent: mailResult.sent,
-      demoOtp: mailResult.sent ? undefined : otp
+      ...(mailResult.sent || process.env.NODE_ENV === 'production' ? {} : { demoOtp: otp })
     }
   };
 }
@@ -68,7 +78,7 @@ async function handleOtpReset(Model, email, otp, newPassword) {
   }
   const account = await Model.findOne({
     email: email.trim().toLowerCase(),
-    resetToken: String(otp).trim(),
+    resetToken: crypto.createHash('sha256').update(String(otp).trim()).digest('hex'),
     tokenExpiry: { $gt: new Date() }
   });
   if (!account) {

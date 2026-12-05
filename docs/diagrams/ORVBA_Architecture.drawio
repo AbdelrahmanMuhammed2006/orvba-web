@@ -1,44 +1,114 @@
-<mxfile host="app.diagrams.net" modified="2026-12-04T20:00:00.000Z" agent="Copilot" version="24.7.17" type="device">
-  <diagram id="orvba-architecture" name="Architecture">
-    <mxGraphModel dx="1169" dy="827" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-05T00:00:00.000Z" agent="ORVBA report generator" version="24.7.17" type="device">
+  <diagram id="ORVBA__Application_Architecture" name="ORVBA | Application Architecture">
+    <mxGraphModel dx="1700" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1000" math="0" shadow="0">
       <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <mxCell id="client" value="React Web Client&lt;br&gt;Owner / Mechanic / Admin portals" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="40" y="160" width="220" height="100" as="geometry"/>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="page-title" value="ORVBA | Application Architecture" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#FFFFFF;fillColor=#19385D;strokeColor=#19385D;spacingLeft=28;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1700" height="82" as="geometry" />
         </mxCell>
-        <mxCell id="api" value="Express REST API&lt;br&gt;/api/v1&lt;br&gt;Validation and role authorization" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=15;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="360" y="150" width="250" height="120" as="geometry"/>
+        <mxCell id="page-subtitle" value="Layered client-server design. Arrows show implemented calls/events; the deployment note is configuration, not a live service." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#536477;fillColor=#FFFFFF;strokeColor=none;spacingLeft=28;" vertex="1" parent="1">
+          <mxGeometry x="0" y="86" width="1700" height="56" as="geometry" />
         </mxCell>
-        <mxCell id="mongo" value="MongoDB&lt;br&gt;11 related collections&lt;br&gt;Mongoose models and indexes" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=15;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="760" y="150" width="220" height="120" as="geometry"/>
+        <mxCell id="roles-client" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="roles" target="client">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="330" y="400" />
+              <mxPoint x="330" y="360" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="socket" value="Socket.IO&lt;br&gt;Real-time dispatch and chat" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=15;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="360" y="390" width="250" height="100" as="geometry"/>
+        <mxCell id="client-api" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.48;exitDx=0;exitDy=0;entryX=0;entryY=0.42;entryDx=0;entryDy=0;" edge="1" parent="1" source="client" target="api">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="security" value="Authentication and Security&lt;br&gt;JWT / refresh rotation&lt;br&gt;bcrypt, Helmet, CORS, rate limits" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="40" y="390" width="240" height="100" as="geometry"/>
+        <mxCell id="api-services" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="api" target="services">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="services" value="Supporting Services&lt;br&gt;Uploads and background jobs&lt;br&gt;Local uploads need durable storage in production" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="760" y="390" width="260" height="100" as="geometry"/>
+        <mxCell id="services-db" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#355E88;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.48;exitDx=0;exitDy=0;entryX=0;entryY=0.68;entryDx=0;entryDy=0;" edge="1" parent="1" source="services" target="mongo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1210" y="696" />
+              <mxPoint x="1210" y="401" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="e1" value="HTTPS JSON" style="endArrow=block;html=1;rounded=0;strokeColor=#1769e0;fontSize=12;" edge="1" parent="1" source="client" target="api">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="api-client-events" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7865A5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="api" target="client">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="975" y="190" />
+              <mxPoint x="535" y="190" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="e2" value="queries / updates" style="endArrow=block;html=1;rounded=0;strokeColor=#1769e0;fontSize=12;" edge="1" parent="1" source="api" target="mongo">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="roles" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5DF;strokeColor=#C88816;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="70" y="300" width="230" height="200" as="geometry" />
         </mxCell>
-        <mxCell id="e3" value="WebSocket events" style="endArrow=block;html=1;rounded=0;strokeColor=#9673a6;fontSize=12;" edge="1" parent="1" source="client" target="socket">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="roles-title" value="ACTORS" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#C88816;strokeColor=#C88816;" vertex="1" parent="1">
+          <mxGeometry x="71" y="301" width="228" height="43" as="geometry" />
         </mxCell>
-        <mxCell id="e4" value="service events" style="endArrow=block;html=1;rounded=0;strokeColor=#9673a6;fontSize=12;" edge="1" parent="1" source="socket" target="mongo">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="roles-body" value="Vehicle owner&#10;Mechanic&#10;Administrator" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="78" y="349" width="214" height="145" as="geometry" />
         </mxCell>
-        <mxCell id="e5" value="validated operations" style="endArrow=block;html=1;rounded=0;strokeColor=#666666;fontSize=12;" edge="1" parent="1" source="api" target="services">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="client" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FA;strokeColor=#245B91;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="370" y="245" width="330" height="230" as="geometry" />
         </mxCell>
-        <mxCell id="e6" value="identity / policy" style="endArrow=block;html=1;rounded=0;strokeColor=#b85450;fontSize=12;" edge="1" parent="1" source="api" target="security">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="client-title" value="REACT SPA" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#245B91;strokeColor=#245B91;" vertex="1" parent="1">
+          <mxGeometry x="371" y="246" width="328" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="client-body" value="Role portals + split workspace&#10;Protected client routes&#10;Search, forms, charts, chat&#10;Pagination + session context" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="378" y="294" width="314" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#168A8A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="800" y="245" width="350" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="api-title" value="EXPRESS + SOCKET.IO" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#168A8A;strokeColor=#168A8A;" vertex="1" parent="1">
+          <mxGeometry x="801" y="246" width="348" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="api-body" value="Versioned /api/v1 REST&#10;JWT role middleware&#10;Helmet, exact CORS, rate limits&#10;Sanitization + error handling" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="808" y="294" width="334" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="services" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0ECFA;strokeColor=#7865A5;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="800" y="590" width="350" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="services-title" value="APPLICATION LOGIC" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#7865A5;strokeColor=#7865A5;" vertex="1" parent="1">
+          <mxGeometry x="801" y="591" width="348" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="services-body" value="Controllers + Mongoose&#10;Mechanic matching + dispatch&#10;Chat, invoice/payment records&#10;Background expiry + events" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="808" y="639" width="334" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="mongo" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5DF;strokeColor=#C88816;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="265" width="330" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="mongo-title" value="MONGODB" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#C88816;strokeColor=#C88816;" vertex="1" parent="1">
+          <mxGeometry x="1271" y="266" width="328" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="mongo-body" value="11 Mongoose models&#10;23 declared indexes + _id indexes&#10;Atlas connection verified by health&#10;Live inventory not exposed" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1278" y="314" width="314" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="deployment" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F4F7;strokeColor=#5C6B7A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="585" width="330" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="deployment-title" value="DEPLOYMENT STATUS" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=17;fontStyle=1;fontColor=#FFFFFF;fillColor=#5C6B7A;strokeColor=#5C6B7A;" vertex="1" parent="1">
+          <mxGeometry x="1271" y="586" width="328" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="deployment-body" value="Render Docker service configured&#10;HTTPS health verified&#10;Database reports connected&#10;Uploads use ephemeral local disk" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontColor=#1F2937;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1278" y="634" width="314" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="rest-label" value="REST" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="700" y="330" width="75" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="calls-label" value="route/controller calls" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="915" y="500" width="170" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="mongo-label" value="Mongoose" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="690" width="110" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="events-label" value="Socket.IO + authenticated SSE" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=#CFD8E3;" vertex="1" parent="1">
+          <mxGeometry x="660" y="165" width="250" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="ORVBA • Editable Draw.io source • Team 39" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12;fontColor=#536477;fillColor=#EFF3F7;strokeColor=none;spacingLeft=24;" vertex="1" parent="1">
+          <mxGeometry x="0" y="958" width="1700" height="42" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
