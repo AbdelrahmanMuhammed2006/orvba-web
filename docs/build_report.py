@@ -5,7 +5,7 @@ import shutil
 
 from PIL import Image as PILImage
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_LEFT
+from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
@@ -21,16 +21,17 @@ from reportlab.platypus import (
     Spacer,
     Table,
     TableStyle,
+    KeepTogether,
 )
 from reportlab.platypus.tableofcontents import TableOfContents
 
 
 TEAM_ID = "39"
 STUDENTS = [
-    {"name": "Abdelrahman Mohamed", "id": "692400609", "role": "Team member"},
-    {"name": "Yasmeen Ismail", "id": "692400072", "role": "Team member"},
-    {"name": "Youssef Mahmoud Kamal", "id": "692400642", "role": "Team member"},
-    {"name": "Mohamed Ahmed Ali", "id": "692400656", "role": "Team member"},
+    {"name": "Abdelrahman Mohamed", "id": "692400609", "role": "Team Lead, System Architect & Back-End / Real-Time API Engineer", "contribution": "Designed the full-stack architecture, versioned REST APIs, JWT and refresh-token rotation, RBAC middleware, Socket.IO dispatch and chat, atomic request claiming, and Render/Atlas deployment."},
+    {"name": "Yasmeen Ismail", "id": "692400072", "role": "Database Designer, Back-End Services & API Documentation Engineer", "contribution": "Designed the Chen ERD and 11 MongoDB/Mongoose collections, schema validation and indexes, migration and seed scripts, OpenAPI/Swagger documentation, and automated test suites."},
+    {"name": "Youssef Mahmoud Kamal", "id": "692400642", "role": "Front-End Lead & User / Mechanic Portals Developer", "contribution": "Architected the React 18 SPA, protected routing and isolated role sessions; developed owner booking, uploads, invoices and ratings, mechanic dispatch, and responsive styling."},
+    {"name": "Mohamed Ahmed Ali", "id": "692400656", "role": "Admin Dashboard, System Analysis & Technical Documentation Engineer", "contribution": "Developed the administrator dashboard, charts and KPI telemetry, mechanic approvals, category management and paginated records; designed the master flowchart and prepared technical documentation and submission materials."},
 ]
 PROJECT_TITLE = "ORVBA — On Road Vehicle Breakdown Assistance Platform"
 SUPERVISORS = "Dr. Asmaa and Dr. Sherif"
