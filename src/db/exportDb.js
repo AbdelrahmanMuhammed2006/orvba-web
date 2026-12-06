@@ -11,13 +11,14 @@ const Message = require('../models/Message');
 const Attachment = require('../models/Attachment');
 const Payment = require('../models/Payment');
 const Feedback = require('../models/Feedback');
+const RefreshToken = require('../models/RefreshToken');
 const JobLog = require('../models/JobLog');
 
 async function exportDatabase() {
   await connectDB();
   const payload = {
     exportedAt: new Date().toISOString(),
-    database: 'orvba_db',
+    database: mongoose.connection.name,
     collections: {
       admins: await Admin.find().lean(),
       users: await User.find().lean(),
@@ -28,6 +29,7 @@ async function exportDatabase() {
       attachments: await Attachment.find().lean(),
       payments: await Payment.find().lean(),
       feedbacks: await Feedback.find().lean(),
+      refreshtokens: await RefreshToken.find().lean(),
       joblogs: await JobLog.find().lean()
     }
   };

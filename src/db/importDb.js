@@ -11,6 +11,7 @@ const Message = require('../models/Message');
 const Attachment = require('../models/Attachment');
 const Payment = require('../models/Payment');
 const Feedback = require('../models/Feedback');
+const RefreshToken = require('../models/RefreshToken');
 const JobLog = require('../models/JobLog');
 
 async function importDatabase() {
@@ -32,6 +33,7 @@ async function importDatabase() {
     [Attachment, c.attachments],
     [Payment, c.payments],
     [Feedback, c.feedbacks],
+    [RefreshToken, c.refreshtokens],
     [JobLog, c.joblogs]
   ];
 

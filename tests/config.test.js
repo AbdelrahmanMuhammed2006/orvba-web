@@ -12,7 +12,7 @@ const { runSeed } = require('../src/db/seed');
 
 const productionConfig = {
   NODE_ENV: 'production',
-  MONGO_URI: 'mongodb+srv://user:password@cluster0.abcd.mongodb.net/orvba',
+  MONGO_URI: 'mongodb+srv://cluster0.abcd.mongodb.net/orvba',
   JWT_SECRET: 'a'.repeat(40),
   ADMIN_PASSWORD: 'a-secure-production-password',
   ADMIN_USERNAME: 'orvba-admin',

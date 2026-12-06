@@ -1,434 +1,198 @@
-# On Road Vehicle Breakdown Assistance (ORVBA)
+# ORVBA — On Road Vehicle Breakdown Assistance Platform
 
-## Full-Stack Web Application Project Report
+## 2 Table of Contents
 
-**Team:** 39  
-**Defense:** Monday, 7 December 2026, 8:30-10:30 AM  
-**Room:** B302  
-**Assigned examiner:** Dr. Sherif  
-**Report revision:** 5 December 2026  
-**Project repository:** `AbdelrahmanMuhammed2006/orvba-web` (private GitHub repository)
+[[TOC]]
 
-### Team
+## 3 Table of Figures
 
-| Student | ID | Individual contribution |
-|---|---:|---|
-| Abdelrahman Mohamed | 692400609 | Not provided |
-| Yasmeen Ismail | 692400072 | Not provided |
-| Youssef Mahmoud Kamal | 692400642 | Not provided |
-| Mohamed Ahmed Ali | 692400656 | Not provided |
+[[FIGURES]]
 
-Individual work statements were not supplied and are deliberately left unassigned.
+## 4 Introduction
 
----
+### Project overview
 
-## Executive summary
+Vehicle breakdowns can leave drivers stranded without a reliable way to find nearby assistance, compare service providers, or coordinate an arrival. ORVBA is a browser-based roadside assistance platform that connects vehicle owners, roadside mechanics, and system administrators through role-specific portals.
 
-ORVBA is a role-based web application for coordinating roadside assistance between vehicle owners, mechanics, and administrators. Its current implementation combines a React single-page application with an Express REST API, MongoDB persistence through Mongoose, and authenticated Socket.IO events. The user journey covers mechanic discovery, direct or broadcast requests, mechanic acceptance, status updates, request chat, invoice records, payment-state recording, and feedback. Administration covers mechanic approval, category management, operational lists, and summary analytics.
+The application is implemented as a React 18 single-page client with a Node.js/Express REST API, Socket.IO real-time communication, and MongoDB persistence through Mongoose. Its request lifecycle supports location and urgency details, an optional image attachment, mechanic search, broadcast dispatch or direct booking, first-accept-wins assignment, job status updates, request chat, invoice/payment-state records, and feedback. Administrators can review mechanics, manage service categories, inspect operational records, and view dashboard summaries.
 
-The repository contains 11 Mongoose models, 60 versioned Express route registrations, an OpenAPI inventory covering those routes and health/documentation paths, 20 database-backed integration scenarios, 7 runtime-configuration tests, 2 OpenAPI contract tests, and 2 security tests. A React production build succeeds. The production `/api/health`, `/api/v1/health`, and `/api/v1/openapi.json` endpoints returned HTTP 200 on 2026-12-05; a current read-only recheck again returned HTTP 200, with both health responses reporting MongoDB connected. The live OpenAPI document still advertises `/api/v1` as its server base; the corrected production/local server list is in the checked-in source and is not deployed. The local MongoDB-dependent suite could not run because no server was available at `127.0.0.1:27017`; all 11 non-database tests pass locally. Targeted Nodemailer/React Router upgrades and a patched `ws` override leave `npm audit` reporting zero vulnerabilities. GitHub Actions status for the current uncommitted worktree was not verifiable from the available GitHub CLI access.
+### Scope and operating boundary
 
-This report distinguishes source evidence from externally verified behavior. The public HTTPS site and database connectivity were verified; the health API does not expose a live collection/index count or prove every role workflow. No real payment processor, durable media store, or production SMTP configuration was verified. The screenshots illustrate application interfaces and are not substitutes for interactive workflow testing.
+The source provides three backend-enforced roles (`user`, `mechanic`, and `admin`) and versioned API routes under `/api/v1`. Live Render and MongoDB Atlas connectivity was checked on 6 December 2026: both health endpoints reported a connected database, and role-specific production logins plus authenticated reads returned HTTP 200. This is point-in-time evidence, not proof of every workflow, Atlas collection/index totals, payment settlement, or durable file storage.
 
-## Report map
+The current payment flow records invoice and payment state; it is not evidence of a connected card processor. Location matching uses application coordinates and distance calculations rather than turn-by-turn navigation. Upload metadata is persisted, but the code uses local disk storage and does not establish durable cloud object storage. Those limits are stated rather than represented as completed integrations.
 
-1. Project scope and users
-2. Requirements traceability, course alignment, and rubric status
-3. Architecture, component responsibilities, and source-file map
-4. MongoDB data model and relationships
-5. Authentication, API, and event mechanisms
-6. User workflows and operational rules
-7. Development tools and their use
-8. Interface, responsiveness, and accessibility
-9. Security, privacy, and known risks
-10. Verification, tests, and CI
-11. Development setup and demo accounts
-12. Cloud deployment and MongoDB Atlas
-13. Limitations, pending work, and defense checklist
+## 5 Objectives
 
-## 1. Project scope and users
+### Primary objective
 
-### Problem and objective
+Provide a coherent, secure web workflow for requesting roadside help, assigning a qualified mechanic, communicating status, and recording service completion and feedback.
 
-Vehicle breakdowns can leave drivers uncertain how to find suitable assistance and how to coordinate arrival, repair progress, and cost. ORVBA provides one workflow in which a driver describes an issue and location, finds or broadcasts to available mechanics, and tracks the selected provider through completion.
+### Technical and functional objectives
 
-### Roles
+1. Support broadcast requests and direct mechanic booking with a conditional first-accept-wins state transition.
+2. Isolate owner, mechanic, and administrator actions with backend role checks and authenticated access-token/refresh-token handling.
+3. Give users and mechanics live request notifications and request-scoped chat through Socket.IO.
+4. Capture issue details, location, urgency, vehicle information, and optional image metadata; provide request tracking, invoice-state records, and feedback.
+5. Give administrators mechanic review, category and operational record management, paginated/filterable lists, and summary charts.
+6. Validate request data, centralize API errors, protect HTTP headers and origins, rate-limit sensitive routes, and restrict file uploads.
+7. Keep deployment and database secrets in environment configuration, provide migration/seed/test scripts, and document a reproducible local run.
+8. Maintain automated coverage for API workflows, role boundaries, runtime configuration, and OpenAPI route inventory; report environment-blocked tests distinctly from passing tests.
 
-| Role | Main responsibilities evidenced in the application |
-|---|---|
-| Vehicle owner (`user`) | Register/login, maintain profile and vehicle details, find mechanics, create broadcast or direct requests, follow request history, chat with the assigned mechanic, view/pay invoice records, rate completed work, and send feedback. |
-| Mechanic (`mechanic`) | Register for review, maintain profile and service categories, set availability, receive/accept/dismiss broadcasts, update assigned request status, chat, submit an invoice, and provide feedback. |
-| Administrator (`admin`) | Review/approve/block mechanics, inspect users, requests, feedback and payments, manage service categories, view KPI/chart summaries, run supported background jobs, and change the administrator password. |
+## 6 Motivation
 
-### In scope
+Drivers facing a breakdown need to make quick decisions while potentially exposed to traffic, weather, or unfamiliar locations. Phone-based coordination can make provider availability, expected arrival, service progress, and estimated costs difficult to track. A single workflow can reduce repeated calls by collecting issue and location data once, offering nearby mechanics a dispatch request, and keeping both parties aligned as the work progresses.
 
-- Role-specific React portal experiences and a combined multi-role workspace.
-- Versioned JSON REST API under `/api/v1`.
-- MongoDB persistence, Mongoose schema constraints, indexes, and database migration/seeding scripts.
-- Authenticated real-time notifications/chat, broadcast dispatch, status lifecycle, invoice/payment-state records, feedback, and administrative oversight.
+ORVBA uses a web client so that owners and mechanics can access the service without installing a native application. The API validates role-specific operations, MongoDB stores the request and its related records, and Socket.IO delivers live updates. Direct booking provides choice when an owner has selected a mechanic; broadcast dispatch can reach eligible available mechanics and atomically assign the request to one successful acceptor. Administrative review provides a control point for mechanic onboarding and service operations.
 
-### Not evidenced or explicitly out of scope for this implementation
+These are design motivations and intended benefits, not measured outcomes. The repository does not include a field study, latency benchmark, usability evaluation, or production incident dataset from which to quantify reduced response times.
 
-- GraphQL (the application exposes REST, not GraphQL).
-- A real card/wallet payment processor or settlement.
-- External geocoding, turn-by-turn routing, maps, or live GPS tracking.
-- Durable cloud object storage for uploads.
-- A verified public production site or managed production database.
+## 7 Contribution
 
-## 2. Requirements traceability and rubric status
+The existing project report identifies Team 39 and the following roster. Repository history attributes commits to one GitHub account; it does not provide verified person-by-person task allocation. The matrix therefore records the shared project scope without inventing individual ownership.
 
-The separate semester specification/rubric PDF was not present in the supplied web-project folder during this audit. The matrix below maps the requirement summary provided with the task to inspected repository evidence. It is not a substitute for checking exact rubric wording, point values, or required submission format against the official PDF.
+[[CONTRIBUTIONS]]
 
-| Requirement area | Evidence in this project | Status |
+The team deliverables represented in the repository cover system analysis and documentation; ERD, architecture, and workflow diagrams; React portals and responsive styling; Express routes and role-based authorization; Socket.IO events; MongoDB models, migration, and seeding; Render/GitHub Actions configuration; automated tests; and final project documentation. Individual authorship statements were not supplied.
+
+## 8 Methodology, including the Tools & Technologies Used
+
+### Development method
+
+The implementation is described as four iterative milestones based on the artifacts present; this is a project summary, not an independently verified sprint log.
+
+1. **Architecture and prototyping:** define user roles, route structure, initial UI, and the core MongoDB entities.
+2. **Core API and database:** implement Mongoose models, validation, authentication, role-protected endpoints, migrations, and local demo seeding.
+3. **Full-stack and real-time integration:** connect role-specific React portals to the REST API and Socket.IO; implement broadcast/direct requests, chat, status transitions, uploads, invoices, and feedback.
+4. **Hardening and delivery:** add runtime configuration checks, security middleware, automated tests, OpenAPI inventory, Docker/Render configuration, CI, report assets, and local setup instructions.
+
+### System architecture
+
+![ORVBA system architecture](diagrams/exports/ORVBA_Architecture.png)
+
+**Figure 1.** Implemented client/API/service/data boundaries and the real-time event path. Production database connectivity was health-checked; optional external services are not implied by this diagram.
+
+The React client communicates with the Express API using JSON over HTTPS in production and local HTTP in development. Socket.IO supports authenticated request updates and chat. Express routes and controllers apply the role-specific operations, shared services handle dispatch, real-time events, file metadata, and background tasks, and Mongoose models persist domain records. Uploaded files currently use local disk storage.
+
+### Tools and technology choices
+
+| Area | Technologies found in the repository | Purpose and evidence boundary |
 |---|---|---|
-| Component-based modern web client | React 18 pages/components under `client/src`; Vite build. | Implemented |
-| Responsive UI | CSS breakpoints at 1100, 768, and 420 px; Bootstrap layout utilities and responsive charts. | Implemented* |
-| Accessibility | Semantic landmarks, labels, dialog attributes, visible focus styles, and a skip-link style exist. | Partial |
-| Protected role portals | Client portal guards; API role middleware on user, mechanic, and administrator routes. | Implemented* |
-| Dashboard and analytics | Administrator overview and Chart.js request-status/urgency charts. | Implemented |
-| Server-side filtering and pagination | Controller queries use bounded `page`/`limit`, `skip`, filters, and pagination metadata; tests cover representative admin and mechanic searches. | Implemented* |
-| Versioned API and API documentation | `/api/v1`, 60 route registrations; OpenAPI lists every versioned route plus health/docs endpoints. Several field-level request/response schemas remain generic. | Partially met |
-| Central error handling | `notFoundHandler`, `globalErrorHandler`, application errors, and explicit controller catches. | Implemented* |
-| Three or more backend-enforced roles | `requireUser`, `requireMechanic`, and `requireAdmin`; route tests exercise role isolation. | Implemented* |
-| Three or more multi-step workflows | Broadcast/direct dispatch; mechanic approval; chat/status/invoice/payment-state/feedback; password reset. | Implemented* |
-| MongoDB data model with interrelated entities | 11 Mongoose models, ObjectId links, uniqueness/enums/ranges, indexes, migration and seed scripts. | Implemented* |
-| Security controls | bcrypt password hashing; JWT and rotating hashed refresh tokens; Helmet; CORS allowlist; rate limiting; input sanitization; image upload restrictions; production DB host and secret checks. | Implemented* |
-| 15+ automated tests | 20 MongoDB integration scenarios, 7 config tests, 2 OpenAPI contract tests, and 2 security tests. Eleven non-database tests pass locally; 20 integration scenarios are blocked by missing local MongoDB. | Cases implemented; full pass not verified |
-| Git hygiene and source handoff | Private repository, `.gitignore` excludes `.env`, dependency/build and private DB folders, README, lockfile, CI. Current CORS changes are uncommitted locally. | Mostly met |
-| HTTPS deployment and managed cloud DB | Live URL responds over HTTPS; both health routes returned HTTP 200 and `database: connected` on 2026-12-05. Full role workflows and live collection/index counts were not checked. | Service/database connectivity verified; broader acceptance pending |
-| CI/CD | GitHub Actions builds React, runs migrations and tests against MongoDB; optional Render deploy hook uses a secret. | Implemented* |
-| SRS, ERD, API spec, wireframes, and technical report | Draft `docs/SRS.md`, low-fidelity `docs/WIREFRAMES.md`, editable diagrams, and route-complete but schema-partial OpenAPI contract. No approved stakeholder SRS or official rubric PDF was found. | Partial |
+| Frontend | React 18, Vite, React Router, Context API, Chart.js, responsive CSS | Component-based portals, route navigation, session state, and admin charts. |
+| Backend | Node.js, Express, Socket.IO, JWT, bcryptjs, Helmet, CORS, express-rate-limit, Multer, Swagger UI/OpenAPI | REST endpoints, authentication, real-time events, security middleware, uploads, and API exploration. |
+| Database | MongoDB, Mongoose | Document persistence, model validation, references, unique constraints, and indexes defined in schemas. |
+| Delivery | Git, GitHub Actions, Docker, Render configuration | Source control, build/test workflow, container packaging, health checks, and hosting configuration. |
+| Verification and documents | Node.js built-in test runner, Supertest, Draw.io, Python/ReportLab | Automated tests, editable diagrams, and PDF generation. |
 
-`*` Source evidence exists, but an external usability/accessibility/security/payment test or current full CI result is not implied. Deployment status remains partial because no public service was verified.
+The checked-in OpenAPI document inventories versioned routes, but several operation schemas remain generic. Runtime configuration and CI files are evidence of deployment readiness; they do not prove that every external provider is configured or that a deployment has completed.
 
-### Course concepts applied to this project
+## 9 Database Design
 
-The supplied Software Engineering lectures and tutorials were used as modeling guidance, not copied as generic diagrams. Each figure uses the ORVBA domain and is limited to behavior supported by the current source. These are project-specific mappings, not slide reproductions, formal reviews, or evidence of stakeholder sign-off. The separate C/Linux systems-programming lectures on files, processes/IPC, sockets, and threads are out of scope for this Node.js web application.
+### Entity-relationship diagram
 
-| Course material | Modeling rule applied | ORVBA example and evidence boundary |
+![ORVBA MongoDB entity-relationship diagram](diagrams/exports/ORVBA_ERD.png)
+
+**Figure 2.** ORVBA collections and declared ObjectId references across the core, payment, and supporting-record sheets. Multiplicities describe the application data model; MongoDB does not enforce SQL foreign-key constraints.
+
+![Payment model references in Figure 2](diagrams/exports/ORVBA_Billing_References.png)
+
+![Supporting collections in Figure 2](diagrams/exports/ORVBA_Supporting_Records.png)
+
+The project defines 11 Mongoose models. Fields marked as `ref` provide the explicit associations below. `Message.senderId`, `Attachment.uploadedById`, and `Feedback.senderId` are role-scoped ObjectIds without a Mongoose `ref`; they are not shown as enforced foreign-key relationships. `RefreshToken.subjectId` is also role-scoped. The schema reference and sample dataset are in `database/`.
+
+### Collection dictionary
+
+| Collection | Principal fields and validation | Relationships and indexes |
 |---|---|---|
-| Lecture 0; Tutorial 1 | Explain the user problem, stakeholders, quality goals, and project scope before implementation. | The report describes owners, mechanics, and administrators; security, responsiveness, maintainability, and deployment gaps are stated separately from features. |
-| Lectures 1-2 (software processes) | Show specification, design/implementation, verification/validation, and evolution as related activities; prefer incremental feedback over treating development as a single coding step. | `ORVBA_Engineering_Lifecycle.drawio` maps those phases to current artifacts and pending work. Repository history does not prove a particular team process or sprint cadence. |
-| Lecture 3; Tutorial 2 (requirements engineering) | Separate functional requirements from quality constraints; write requirements so they can be checked; identify omissions and unresolved stakeholder decisions. | The traceability matrix pairs functional areas with code/tests and marks deployment, accessibility, payments, and external services partial or unverified. It is not a signed-off SRS. |
-| Lecture 4; Tutorial 3 (domain/activity diagrams) | Use a clear start, action nodes, decision diamonds, guarded branches, directional flows, and a final state; distinguish process steps from business rules. | The workflow figure models direct versus broadcast requests and the atomic-accept outcome. Guards such as `[direct]`, `[broadcast]`, `[claimed]`, and `[already claimed]` label branch edges, not action boxes. |
-| Lectures 5-6; Tutorials 4-5 (class/data models) | Name classes/entities, show their important attributes, distinguish associations from inheritance/composition, and state multiplicities at relationship ends. | The MongoDB model uses explicit ObjectId references and cardinalities. Dashed or omitted associations are not presented as foreign keys when a model only stores a role-scoped ID without `ref`. |
-| Lecture 7; UML-to-Code Implementation tutorial | Use cases describe user goals; sequence messages run top-to-bottom in time; call/return direction and actor/system boundaries must be unambiguous. | `ORVBA_Use_Cases` maps role goals to implemented endpoints. `ORVBA_Acceptance_Sequence` shows a competing mechanic acceptance and the database conditional update. |
-| Lecture 8; Software Architecture Patterns slides | Describe components, responsibilities, allowed connections, and data flow; name the pattern only where the actual structure supports it. | The architecture figure shows a client-server system with separated React, Express/controller, service, and persistence responsibilities. It does not claim a pure MVC implementation. |
-| Lecture 9 (design patterns) | Reuse a pattern only where the code has the corresponding structure and intent. | The report describes observed separation and atomic update behavior; it does not label incidental code as a named design pattern without evidence. |
-| Lectures 10-11 (testing) | Verification asks whether the implementation meets its specification; validation asks whether it solves stakeholder needs. Derive tests from expected behavior, including boundary and competing-state cases. | Integration tests cover role isolation, pagination, upload limits, token rotation, and first-accept-wins; they do not prove usability or production readiness. |
+| `admins` | `username` required/unique; `password` required; `name` defaulted; timestamps. | Username unique index. |
+| `users` | `name`, `email`, `phone`, and `password` required; email lowercased/unique; phone unique; optional vehicle and password-reset metadata. | Account identity; timestamps. |
+| `mechanics` | Required name, email, phone, password, and location; coordinates; specialty; approval status enum; availability and rating/job counters. | `categories[]` references `ServiceCategory`; indexes on status/availability and categories; email/phone unique. |
+| `servicecategories` | Required unique name and slug; description, non-negative base estimate, icon, active flag. | Referenced by mechanics and requests; name/slug unique. |
+| `requests` | Owner, description, and location required; request type and status enums; urgency enum; non-negative estimate; rating range 0–5; target/declined mechanics, coordinates, expiry, and lifecycle dates. | References `User`, `Mechanic`, `ServiceCategory`, and `Attachment`; compound indexes support status/dispatch and role history. |
+| `messages` | Request, sender ID/role/name, and body required; role enum; body maximum 1,000 characters; read timestamp. | Request reference; index by request and creation time. |
+| `attachments` | Uploader ID/role, original and stored names, MIME type, non-negative byte size, and URL required. | Optional request reference; index by request and creation time. |
+| `payments` | Request, owner, mechanic, amount >= 1, currency/method/status enums, transaction reference, notes, paid timestamp. | Request/user/mechanic references; unique request ID; role history indexes. This represents payment state, not processor settlement. |
+| `feedbacks` | Sender ID/role/name and message required; category enum. | Sender role is represented without a declared `ref`. |
+| `refreshtokens` | Unique token ID and token hash; subject ID, role enum, expiry, revocation, and replacement metadata. | Role-scoped subject ID; subject/role compound index and TTL index on expiry. |
+| `joblogs` | Job type/status enums, processed count, summary, flexible payload, and run time. | Compound index by job type and creation time. |
 
-![Engineering lifecycle and course alignment](diagrams/exports/ORVBA_Engineering_Lifecycle.png)
+The schema indexes are declared in Mongoose model definitions and synchronized by `npm run migrate`. An exact live collection/index inventory requires read-only access to the deployed database; it is not inferred from a health response. `database/orvba_web_database.json` is a synthetic local sample, not a production dump.
 
-**Figure 1.** Specification-to-evolution flow mapped to project evidence, with the separate C/Linux systems-programming scope marked explicitly.
+## 10 Flowchart Showing How the Project Works
 
-## 3. Architecture and component responsibilities
+![ORVBA request and first-acceptance flow](diagrams/exports/ORVBA_Workflow.png)
 
-![ORVBA application architecture](diagrams/exports/ORVBA_Architecture.png)
+**Figure 3.** Request-mode decision, broadcast acceptance, atomic claim, and the competing-accept outcome.
 
-**Figure 2.** Current application architecture; service boundaries and external services are shown only where present in source/configuration.
+### End-to-end lifecycle
 
-### Presentation layer
+1. A visitor registers or signs in; the API issues role-scoped tokens and the client routes the session to its role portal.
+2. A vehicle owner enters the issue, location, urgency, vehicle details, and optional image. The owner chooses broadcast dispatch or selects a mechanic for direct booking.
+3. The server validates and stores the request. For broadcast dispatch it selects eligible mechanics and emits request notifications. For a direct request it associates the selected mechanic.
+4. A mechanic accepts an offered request. The server conditionally changes the request only while it is still pending. The successful update assigns one mechanic; a competing accept receives a conflict result because the request is already claimed.
+5. The owner and mechanic exchange request-scoped messages and status updates through the application and its real-time events. The mechanic progresses the job through the supported states and records an invoice/payment state.
+6. The owner can review the completed request and submit feedback. Administrators review mechanic accounts and monitor operational summaries.
 
-- `App.jsx` defines routes for `/`, `/user`, `/mechanic`, `/admin`, and `/workspace`.
-- `RoleSessionContext.jsx` keeps role-specific session state, makes bearer-authenticated API calls, attempts refresh after 401 responses, and creates authenticated Socket.IO clients.
-- `UserPortalPage.jsx`, `MechanicPortalPage.jsx`, and `AdminPortalPage.jsx` implement role workflows.
-- Shared components include `AuthPanel`, `ProtectedPortalGuard`, `PaginationBar`, `ChatModal`, `StatusBadge`, `PasswordField`, `Navbar`, and `AdminCharts`.
+The acceptance rule prevents multiple mechanics from winning the same broadcast request. The sequence is backed by a conditional database update and automated integration scenarios; those database-backed scenarios require a running MongoDB service to execute locally.
 
-### Application/API layer
+## 11 Screenshots of the Website's Interfaces and Main Functions
 
-- `server.js` configures Express, Helmet, JSON parsing, CORS, sanitization, rate limits, static assets, API routes, health checks, Swagger, and global error handling.
-- Route modules divide public, user, mechanic, administrator, and event-stream operations.
-- Controllers perform the business operations and MongoDB queries.
-- Shared services support geographic matching, email/OTP delivery, real-time events, and background jobs.
+The landing page, owner login, Swagger UI, and health response below were freshly captured from the live production site on 6 December 2026 at a 1440x1000 browser viewport. The remaining workflow images are earlier project captures without retained capture timestamps or viewport metadata; they are illustrative and do not certify current live state, responsive acceptance at every requested width, or end-to-end account workflows.
 
-### Persistence and runtime
+### Production demo-account verification
 
-- Mongoose models represent accounts, mechanics, categories, requests, messages, attachments, payment records, feedback, refresh-token metadata, and job logs.
-- `migrate.js` creates collections, synchronizes indexes, and backfills request expiry.
-- `seed.js` creates local demo users/mechanics and sample workflow data; it refuses to run in production.
-- `runtime.js` validates required environment variables, exact origins, MongoDB hostname/IP safety, and production DNS/SRV targets.
+The production demo passwords authenticate live accounts and are therefore kept out of this report and the public submission archive. Obtain passwords through a private channel and rotate them before a public defense. On 6 December 2026, the role-specific login routes and authenticated read endpoints returned HTTP 200; test refresh tokens were logged out after use.
 
-### External components
-
-The live Render service and Atlas-backed connection responded successfully to health checks during this audit. SMTP, Cloudinary, and Stripe variables appear in `.env.example`; their presence is not evidence that these services are connected. Uploads currently use local disk.
-
-### Source-file map: where the work lives
-
-| Concern | Main files | What they do |
+| Role / portal | Account identifiers | Live verification |
 |---|---|---|
-| App startup and HTTP server | `server.js`, `client/src/main.jsx`, `client/src/App.jsx` | Creates the Express/Socket.IO server; mounts the React app and routes for the landing page, three portals, and split workspace. |
-| Client sessions and access | `client/src/context/RoleSessionContext.jsx`, `client/src/components/ProtectedPortalGuard.jsx`, `src/middleware/auth.js` | Stores role-specific session state, sends bearer tokens, refreshes access, protects client views, and enforces API identity/role checks. Backend authorization is the security boundary; hiding a page alone is not authorization. |
-| Owner workflow | `client/src/pages/UserPortalPage.jsx`, `src/routes/userRoutes.js`, `src/controllers/userController.js` | Searches mechanics, creates direct/broadcast requests, displays history, and supports the owner-side lifecycle. |
-| Mechanic workflow | `client/src/pages/MechanicPortalPage.jsx`, `src/routes/mechanicRoutes.js`, `src/controllers/mechanicController.js` | Handles mechanic profile/availability, request feeds and acceptance, assigned-job status, and invoice actions. |
-| Administrator workflow | `client/src/pages/AdminPortalPage.jsx`, `client/src/components/AdminCharts.jsx`, `src/routes/adminRoutes.js`, `src/controllers/adminController.js` | Provides approval/blocking, category and record management, filters, and summary analytics. |
-| Shared interface | `client/src/components/`, `client/src/styles/app.css` | Reuses authentication, navigation, chat, pagination, status, password, and chart components; responsive breakpoints are defined in the stylesheet. |
-| API composition and protection | `src/routes/publicRoutes.js`, `userRoutes.js`, `mechanicRoutes.js`, `adminRoutes.js`, `eventRoutes.js`; `src/middleware/security.js`, `errorHandler.js`, `upload.js` | Separates endpoint groups and applies request validation/security, uploads, not-found handling, and centralized errors. |
-| Business services | `src/services/geo.js`, `realtime.js`, `jobQueue.js`, `mailer.js`, `helpers.js`; `src/controllers/chatPaymentController.js` | Matches available mechanics, emits live events, expires stale broadcasts, sends email where configured, and handles chat/payment-state operations. |
-| Data and initialization | `src/models/*.js`, `src/config/db.js`, `src/config/runtime.js`, `src/db/migrate.js`, `src/db/seed.js` | Defines Mongoose documents/constraints/indexes, validates runtime settings, connects to MongoDB, syncs indexes, and seeds disposable demo data. |
-| Contract, tests, and delivery | `src/docs/openapi.json`, `tests/app.test.js`, `tests/config.test.js`, `tests/openapi.test.js`, `.github/workflows/ci-cd.yml`, `render.yaml`, `Dockerfile`, `.env.example` | Inventories all versioned routes and health/documentation paths; request/response field schemas remain partial. Tests cover application behavior, configuration, and route-contract presence. |
+| Administrator (`/admin`) | `admin` | Login and `/api/v1/admin/overview` succeeded. The overview reported 3 users, 4 mechanics, 6 requests, and 2 feedback records. |
+| Vehicle owner (`/user`) | `user1@orvba.com`, `user2@orvba.com`, `user3@orvba.com` | `user1` login and `/api/v1/user/requests` succeeded; 2 requests were returned. The other accounts were not individually login-tested. |
+| Mechanic (`/mechanic`) | `mech1@orvba.com`, `mech2@orvba.com`, `mech3@orvba.com`, `mech4@orvba.com` | `mech1` login and `/api/v1/mechanic/requests` succeeded; 2 requests were returned. Admin records showed `mech1`, `mech2`, and `mech4` as `Allowed`, and `mech3` as `Pending`. |
 
-### How the implementation was assembled
+The API uses separate login routes: `/api/v1/admin/auth/login`, `/api/v1/user/auth/login`, and `/api/v1/mechanic/auth/login`; there is no shared `/api/v1/auth/login` route.
 
-The deliverable is best explained as a trace from domain problem to executable workflow: owners need a breakdown request; the API validates and persists it; a direct request identifies a mechanic while a broadcast is matched to available providers; mechanics receive and accept work; the database protects the one-winner transition; the parties continue through status/chat/invoice records; the owner can record a payment state and feedback. Administration supports mechanic approval and operational oversight. The architecture and activity/sequence figures show that same trace rather than a hypothetical system.
+![ORVBA landing page and role navigation](report_assets/screenshot-landing.png)
 
-The code separates presentation, routing, request handling, services, and persistence. The client calls the versioned Express API for ordinary operations and uses authenticated realtime channels for live messages/notifications. Controllers apply authorization and workflow rules while Mongoose schemas and indexes constrain stored data. Tests exercise representative HTTP and event flows against MongoDB, but the MongoDB-backed tests were not run successfully in this local environment. External payment settlement, reliable email delivery, and cloud media storage are not verified.
+**Figure 4.** Landing page with entry points for the vehicle-owner, mechanic, administrator, split workspace, and API documentation.
 
-`ORVBA_Engineering_Lifecycle.drawio` is a retrospective mapping of repository evidence to the engineering phases taught in the supplied materials. It should not be read as a record that the team used a particular agile framework, held particular meetings, or completed stakeholder validation; those records were not supplied.
+![Vehicle owner request creation and tracking](report_assets/screenshot-owner-request.png)
 
-## 4. Data model and relationships
+**Figure 5.** Owner portal with request details, broadcast dispatch inputs, active request status, and invoice/feedback controls.
 
-![ORVBA MongoDB entity relationships](diagrams/exports/ORVBA_ERD.png)
+![Mechanic broadcast and assigned jobs](report_assets/screenshot-mechanic-admin.png)
 
-**Figure 3.** Request-domain ObjectId references and cardinalities. Only declared Mongoose references are connected; these are not SQL foreign keys.
+**Figure 6.** Mechanic dispatch view showing nearby broadcast work, availability, assigned jobs, and status actions.
 
-![Payment model references](diagrams/exports/ORVBA_Billing_References.png)
+![Administrator analytics dashboard](report_assets/screenshot-admin-analytics.png)
 
-**Figure 4.** Required payment references to a request, user, and mechanic, including the unique request index and the absence of a payment processor.
+**Figure 7.** Administrator KPIs, status and urgency charts, mechanic approval controls, and operational lists.
 
-![ORVBA supporting records](diagrams/exports/ORVBA_Supporting_Records.png)
+![Request live chat](report_assets/screenshot-live-chat.png)
 
-**Figure 5.** Supporting records and which ones have no declared account relationship. `Admin`, `Feedback`, `RefreshToken`, and `JobLog` are separate collections; role/subject IDs are not represented as enforced references.
+**Figure 8.** Request-scoped chat dialog showing messages between the owner and assigned mechanic.
 
-| Collection/model | Purpose and constraints visible in model |
-|---|---|
-| `Admin` | Unique username, password hash, display name. |
-| `User` | Name, unique lowercase email and unique phone, password hash, vehicle details, password-reset fields. |
-| `Mechanic` | Unique email/phone, service categories, location/coordinates, availability and `Pending`/`Allowed`/`Blocked` status. Indexed by status/availability and category. |
-| `ServiceCategory` | Unique name/slug, description, base estimate, active flag. |
-| `Request` | User, optional mechanic/category, broadcast/direct type, urgency, location/coordinates, status, estimated cost, attachments and expiry. Compound indexes support dispatch and request lists. |
-| `Message` | Request, sender ID/role/name, message body capped at 1,000 characters, read timestamp. |
-| `Attachment` | Request and uploader metadata, MIME/name/size/URL; upload layer caps files at 5 MiB and accepts selected image MIME types. |
-| `Payment` | Unique request ID, user/mechanic IDs, amount, currency, method, status, reference and paid timestamp. |
-| `Feedback` | Sender ID/role/name, category and message. Sender is role-scoped but not declared as a Mongoose `ref`. |
-| `RefreshToken` | Unique token ID/hash, role/subject, expiry/revocation/replacement metadata; TTL index on expiry. |
-| `JobLog` | Background job type/status, processed count, summary/payload and run time; indexed by type and creation time. |
+![Direct mechanic search](report_assets/screenshot-mechanic-search.png)
 
-`database/schema-reference.json` contains collection names and purposes only. No account-record export is included. The application uses MongoDB document references rather than relational foreign keys; referential integrity is enforced in controller logic where needed.
+**Figure 9.** Owner mechanic search with category/sort filters and direct booking actions.
 
-## 5. Authentication, API, and event mechanisms
+![Multi-role workspace](report_assets/screenshot-split-workspace.png)
 
-### HTTP API
+**Figure 10.** Split workspace showing owner, mechanic, and administrator portal panels together.
 
-- JSON REST operations are grouped under `/api/v1/user`, `/api/v1/mechanic`, `/api/v1/admin`, `/api/v1/events`, and public endpoints.
-- Swagger UI is served at `/api/v1/docs`; the JSON specification is at `/api/v1/openapi.json`.
-- The OpenAPI contract inventories all 60 versioned route registrations and the health/documentation paths. Field-level request/response schemas and error examples remain incomplete; do not treat it as a complete client contract.
-- `parsePagination` clamps requested page and limit; controller results return `page`, `limit`, `total`, and `totalPages`.
-- The API applies JSON request-size limits, input sanitization, rate limiting, and role middleware. Mongoose constraints and controller-level checks provide additional validation.
+![OpenAPI documentation](report_assets/screenshot-openapi.png)
 
-### Authentication lifecycle
+**Figure 11.** Live Swagger UI route inventory and production server selection.
 
-1. User/mechanic registration hashes passwords with bcryptjs. Mechanic accounts begin in `Pending` state until an administrator allows them.
-2. Login returns a short-lived signed access JWT and a random refresh token.
-3. The server stores only a SHA-256 hash of each refresh token. Refresh rotates the token, revokes the previous record, and revokes remaining active tokens for a subject if a revoked token is reused.
-4. The client sends access tokens in the `Authorization: Bearer` header and refreshes after a 401 when it has a refresh token. A “remember” option persists tokens in browser local storage; otherwise session storage is used.
-5. Role middleware validates the JWT and restricts user/mechanic/admin endpoints. Socket.IO authenticates its handshake token and joins role/subject rooms.
+![Current vehicle-owner authentication portal](report_assets/screenshot-auth-login.png)
 
-## 6. User workflows and operational rules
+**Figure 12.** Live vehicle-owner login screen with registration and password-reset entry points.
 
-![ORVBA request and administration workflows](diagrams/exports/ORVBA_Workflow.png)
+![Current production health response](report_assets/screenshot-health.png)
 
-**Figure 6.** UML activity flow for request creation and first acceptance. The diagram uses action nodes, decision diamonds, guard labels, and directional arrows; it does not claim a third-party payment flow.
+**Figure 13.** Live `/api/health` response showing service status and database connectivity at capture time.
 
-![ORVBA role use cases](diagrams/exports/ORVBA_Use_Cases.png)
+## 12 Conclusion & Future Work
 
-**Figure 7.** Role goals within the application boundary. Association lines connect actors to implemented use cases; authorization is enforced separately by API middleware.
+ORVBA brings roadside assistance requests, mechanic dispatch, role-specific operations, chat, status tracking, invoice/payment-state records, feedback, and administration into one full-stack web application. Its architecture and repository include React, Express, Socket.IO, MongoDB/Mongoose, protected APIs, security middleware, tests, deployment configuration, and editable project documentation. Current evidence includes live role-login and authenticated-read checks, while the report explicitly separates those facts from complete live workflow acceptance, real payment settlement, durable upload storage, accessibility certification, and a live database inventory.
 
-![ORVBA acceptance sequence](diagrams/exports/ORVBA_Acceptance_Sequence.png)
-
-**Figure 8.** Time-ordered request/accept messages and the competing-accept alternative. The two outcomes are a successful assignment or HTTP 409; the database update is the concurrency boundary.
-
-### Real-time paths
-
-Socket.IO transports request and mechanic notifications/chat. Authenticated event routes also support Server-Sent Events for user, mechanic, and admin streams. Broadcast acceptance is handled by a conditional MongoDB update; competing mechanics receive a conflict instead of duplicating assignment.
-
-### A. Broadcast roadside request
-
-1. An authenticated owner enters location, issue, category, urgency, radius and optional coordinates/photo.
-2. The server queries allowed and available mechanics and matches by coordinate distance (Haversine) or overlapping location text. If no nearby match exists, the matching helper falls back to all available online mechanics.
-3. The API stores a pending broadcast and emits it to eligible mechanics.
-4. A mechanic acceptance uses an atomic conditional update. Only one mechanic can claim the pending request; a competing accept gets HTTP 409 and the winning job is removed from other feeds.
-5. The parties can chat, update status, invoice, record payment state and provide feedback. A background worker periodically expires stale pending broadcasts.
-
-### B. Direct request
-
-An owner searches/filters the mechanic list, chooses a provider, and submits a request directly. The mechanic then manages the assignment and remaining request lifecycle.
-
-### C. Mechanic approval and administration
-
-New mechanics default to `Pending`; login/availability is constrained by approval status. An administrator can allow or block a mechanic, manage categories, inspect paginated records, moderate feedback, and view request/urgency analytics. Admin job operations can generate analytics snapshots or expire stale broadcasts.
-
-### D. Invoice and payment-state handling
-
-The mechanic can create/update an invoice record, and an owner can set an eligible pending payment record to `Paid`. The handler updates application state and stores a method/reference; no payment gateway, card tokenization, settlement, refund workflow, or processor webhook was evidenced. This is a demo payment-state workflow, not live financial processing.
-
-## 7. Development tools and how they were used
-
-| Tool/application | Role in the project | What a developer uses it for |
-|---|---|---|
-| Visual Studio Code | Source editor; `E:\web project\ORVBA.code-workspace` opens only the `orvba` source folder and hides generated/private folders in Explorer. | Edit client/server JavaScript, JSON, CSS, tests, and Markdown; run terminal commands from the repository. |
-| Node.js 22 + npm | Runtime and package scripts (versions aligned with CI/Docker configuration). | Install dependencies with `npm ci`; build with `npm run build`; run migration, seed, server, and tests. |
-| MongoDB 7 or MongoDB Atlas | Local/managed persistence option. | Provide a private `MONGO_URI`; run migrations and optional development seed. Live health checks reported MongoDB connected; direct Atlas inventory access was not available. |
-| React + Vite | Client component framework and build/dev server. | Build a production bundle or run the client hot-reload server alongside Express. |
-| Express + Mongoose | REST backend and document persistence layer. | Expose route groups, validate/access data, define schemas/indexes, and enforce workflow constraints. |
-| Socket.IO + SSE | Live transport implemented by the application. | Deliver authenticated request notifications/chat or event streams; this is not a separate user-installed service. |
-| GitHub Actions | Continuous integration configuration. | Build the frontend, run migrations, and test against a CI MongoDB service; current uncommitted changes are not covered by the last passing run. |
-| Render blueprint | Docker-hosted deployment configuration. | `render.yaml` names the service, Dockerfile, private environment values, HTTPS origin, port, and health path; live health is verified, but Render dashboard settings were not inspected. |
-| Swagger UI / OpenAPI | API exploration and route inventory. | Open `/api/v1/docs`; all versioned routes are listed, while some field-level schemas remain partial. |
-| diagrams.net (Draw.io) | Editable diagram authoring format. | Open the `.drawio` sources under `docs/diagrams/`, edit layout/labels, then export updated PNGs for the report. |
-| Browser | Local/manual interface and acceptance checks. | Use `http://localhost:3000` after a local build/start, or `http://localhost:5173` with Vite development mode. |
-
-The project is written in JavaScript (CommonJS on the server and JSX/ES modules in the client), with HTML-compatible JSX, CSS, JSON configuration/OpenAPI, and MongoDB documents. It is not a C/Linux systems-programming project; the C file-descriptor, process/IPC, POSIX socket, `epoll`, and pthread examples in the attached Systems Programming lecture/tutorials are outside the implementation scope.
-
-## 8. Interface, responsiveness, and accessibility
-
-The React application exposes a public landing page and three role portals; `/workspace` presents a split view. Existing report screenshots are retained under `docs/report_assets/` and illustrate interface states; they are not a substitute for live user-workflow testing.
-
-![Landing page and role portals](report_assets/screenshot-landing.png)
-
-![Owner request, search, chat, and history](report_assets/screenshot-owner-request.png)
-
-![Mechanic workspace and admin analytics](report_assets/screenshot-mechanic-admin.png)
-
-The app uses React components rather than a single monolithic page. CSS has responsive breakpoints at 1100, 768, and 420 pixels; page content uses Bootstrap layout utilities, and Chart.js is configured to resize. Source contains semantic navigation/sections, `aria-label`s for controls/dialogs, a visible-focus style, and a skip-link focus style.
-
-These are source-level accessibility affordances only. There is no recorded WCAG conformance audit, automated accessibility test, keyboard-only acceptance test, screen-reader test, or cross-device visual test result. Complete those checks before making an accessibility compliance claim.
-
-## 9. Security, privacy, and known risks
-
-### Implemented controls
-
-- bcryptjs password hashing; strong required `JWT_SECRET`; hashed, expiring, rotating refresh-token records.
-- Backend role checks and request-participant checks.
-- Helmet security headers, exact CORS allowlist, API/auth rate limiters, body size limit and removal of Mongo-style `$`/`.` keys.
-- Production MongoDB hostname and DNS/SRV checks reject local/private/reserved destinations.
-- Upload filter allows JPEG/PNG/WEBP/GIF MIME types with a 5 MiB limit and generated filenames.
-- `.env`, private DB export folder, dependencies, build output and runtime upload files are excluded from Git/workspace view.
-
-### Risks and boundaries
-
-- This report is not a penetration test. No independent OWASP review, dependency audit, threat model, backup/restore test or production monitoring evidence was supplied.
-- The middleware disables Helmet CSP (`contentSecurityPolicy: false`). This is an outstanding security-hardening item for the live service; add a policy compatible with the app and test it before claiming complete OWASP hardening.
-- Upload filtering trusts the declared MIME type; content-signature inspection and durable storage are not implemented. Render Free filesystem uploads may disappear on restart/redeploy.
-- The source now suppresses reset OTPs in production and returns a generic 503 when mail delivery fails; it clears the pending reset token. Development/test mode retains the demo OTP response for local testing. This correction is uncommitted and must be deployed before it protects the live service.
-- Reset OTPs are stored as SHA-256 hashes and expire after 15 minutes. A dedicated rate-limiting policy exists on reset routes; production SMTP delivery still needs configuration and end-to-end verification.
-- User registration/password reset accepts a lower minimum password length than the 12-character threshold recommended for deployment/admin/demo secrets. Define a consistent password policy and validate it server-side.
-- LocalStorage persistence is available for remembered sessions; stored browser tokens increase impact if script injection occurs. Consider secure, HttpOnly cookie sessions and CSP review for a public deployment.
-- The Codespaces CORS exception allows only the exact `http://localhost:3000` origin when `CODESPACES=true`; this worktree change is uncommitted and its production deployment status is not confirmed.
-
-## 10. Verification, tests, and CI
-
-### Test inventory
-
-`tests/app.test.js` defines 20 MongoDB-backed integration scenarios covering health/OpenAPI/SPA routes, categories, account and refresh flows, NoSQL input, role isolation, mechanic approval, uploads, Socket.IO, atomic dispatch, chat, invoice/payment state, lifecycle/ratings, filters, jobs, admin aggregation/pagination, OTP/feedback, and account controls.
-
-`tests/config.test.js` defines 7 runtime/security cases in the current working tree, covering mandatory secrets/admin credentials, origin parsing, Codespaces forwarded-origin handling, public MongoDB addressing, JWT fallback rejection, and production seed refusal. `tests/security.test.js` adds 2 cases proving reset OTPs are not returned or retained when production mail is unavailable and are stored as hashes.
-
-`tests/openapi.test.js` adds 2 contract checks: all 60 versioned Express route registrations have matching OpenAPI operations, and production/local servers plus health/documentation endpoints are present. OpenAPI request/response payload schemas are not complete, so route coverage alone is not full API-contract compliance.
-
-### Recorded verification status at report time
-
-| Check | Result | Scope/caveat |
-|---|---|---|
-| React production build | Pass | `npm run build` in the current worktree |
-| Focused configuration tests | Pass, 7/7 | `node --test tests/config.test.js` |
-| Full local suite | Partial | 11 non-database tests pass; `npm test` cannot complete its 20 integration scenarios because connection to `127.0.0.1:27017` is refused |
-| GitHub Actions | Not verified for this worktree | GitHub CLI REST calls returned 404 for this private repository; the current local changes are uncommitted |
-| `git diff --check` | Pass | Current local patch |
-| Live deployment / HTTPS health | Pass at check time | `https://orvba-web.onrender.com/api/health` and `/api/v1/health` returned HTTP 200 and `database: connected` on 2026-12-05 |
-
-The CI workflow runs Node.js 22, MongoDB 7, React build, migrations and test suite. Render deployment is optional and only triggered if its deploy-hook secret is configured.
-
-## 11. Development setup and demo accounts
-
-### Prerequisites
-
-- Node.js 22 and npm (Node 22 is specified in CI and the Docker base image).
-- MongoDB 7 locally, or another reachable MongoDB instance.
-- A modern browser. VS Code is optional; from the outer web folder, open `ORVBA.code-workspace` to view only the `orvba` source repo and hide generated/private folders.
-
-### Local run
-
-1. Open a terminal in the `orvba` repository and install dependencies with `npm ci`.
-2. Copy `.env.example` to `.env`. Set `MONGO_URI` privately, along with a random JWT secret of at least 32 characters, nonempty `ADMIN_USERNAME`, `ADMIN_PASSWORD` of at least 12 characters, demo user/mechanic passwords of at least 12 characters, and exact local CORS origins.
-3. Start local MongoDB using the private connection settings in `.env`.
-4. Run `npm run migrate`, then `npm run seed` to populate local demo data.
-5. Run `npm run build`, then `npm start`; open `http://localhost:3000`.
-6. For Vite hot reload, keep the backend running with `npm start` and start `npm run dev:client` in another terminal; open `http://localhost:5173`.
-7. Run config, API contract, and security tests with `node --test tests/config.test.js tests/openapi.test.js tests/security.test.js`. `npm test` defines 31 cases; its 20 integration scenarios require MongoDB to be available.
-
-Demo seeding is forbidden when `NODE_ENV=production`. Existing demo accounts are upserted; to recreate all sample data locally, use `node src/db/seed.js --reset` only against a disposable local database.
-
-### Seeded demo account inventory
-
-| Identifier | Role | Credential handling |
-|---|---|---|
-| `user1@orvba.com`, `user2@orvba.com`, `user3@orvba.com` | Vehicle owner | Password redacted; set `DEMO_USER_PASSWORD` privately in local `.env` before first seed. |
-| `mech1@orvba.com`, `mech2@orvba.com`, `mech3@orvba.com`, `mech4@orvba.com` | Mechanic | Password redacted; set `DEMO_MECHANIC_PASSWORD` privately before first seed. One seeded mechanic begins pending approval; the others are allowed. |
-| `admin` (reported deployment username) | Administrator | Password redacted. Keep `ADMIN_USERNAME`/`ADMIN_PASSWORD` private; bootstrap occurs only when the Admin collection is empty. |
-
-No plaintext passwords, hashes, tokens, secrets, or database URIs are included in this report. Password hashes are not recoverable. Set new unique values and reset any demo credentials that may have been exposed elsewhere. For an existing seeded user/mechanic, `$setOnInsert` does not replace an existing password; use the application password-reset flow or recreate only a disposable local DB.
-
-## 12. Cloud deployment and MongoDB Atlas
-
-### Render blueprint and current live verification
-
-`render.yaml` defines the reported `orvba-web` Docker web service on the Free plan:
-
-- Image build: `Dockerfile` (`npm ci` and `npm run build`)
-- Container entrypoint: `npm run migrate && node server.js`
-- Health path: `/api/health`
-- `NODE_ENV=production`
-- `PORT=3000` and exact `CORS_ORIGINS=https://orvba-web.onrender.com`
-- Private dashboard values: `MONGO_URI`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `CORS_ORIGINS`
-- `JWT_SECRET` is a private dashboard value and is not stored in repository files
-
-The runtime requires `MONGO_URI`, `JWT_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `CORS_ORIGINS`; production validation also requires `NODE_ENV=production`. The health endpoints returned HTTP 200 with `database: connected` during this report update. A health response does not verify account access, collection/index totals, backup policy, or all user workflows. Keep all values in hosting settings and never in repository files or reports.
-
-### Atlas database and access
-
-The configured application connects to a single MongoDB database named by the database path in `MONGO_URI`; roles are represented by collections (for example `users`, `mechanics`, and `admins`), not separate databases. The repository has 11 Mongoose models and 23 declared schema indexes; with one automatic `_id` index per collection, 34 is the expected index total for the 11 collections. The public health endpoint does not expose deployed inventory, so verify actual counts in authorized Atlas access. Use separate database names/users for independent projects sharing a cluster, least-privilege credentials, and a restricted network allowlist.
-
-### Deployment status and constraints
-
-The public HTTPS site and MongoDB connectivity were verified through read-only health requests. We did not inspect Render secret values, query production account data, or validate live user workflows with credentials.
-
-Free Render filesystems are ephemeral. Current uploads are saved under local `uploads/`, so production uploads may be lost on redeploy/restart. Configure durable object storage or accept this limitation before using real user uploads. There is no payment provider or durable production email configuration confirmed.
-
-## 13. Limitations, pending work, and defense checklist
-
-### Highest-priority pending items
-
-1. Obtain the official semester rubric PDF and verify criterion wording/point values against the matrix in this report.
-2. Supply verified individual team contributions; do not infer them from code ownership.
-3. Perform an authenticated end-to-end smoke test for all three roles without exposing demo credentials; verify account lifecycle and approval states.
-4. Deploy and verify the production OTP safety correction; configure SMTP delivery and secure token storage.
-5. Decide on a real payment processor or clearly present payment as a simulated status record.
-6. Choose persistent upload/object storage and test upload retrieval after service restart.
-7. Complete OpenAPI request/response schemas and error/status examples; route coverage now matches the 60 registrations but payload documentation remains partial. Obtain stakeholder/teaching-team approval for the SRS and low-fidelity wireframes.
-8. Run all MongoDB integration tests in CI for the final committed revision; the local machine used for this report has no MongoDB service.
-9. Perform accessibility, security, dependency, backup/restore and deployment smoke tests; record actual results.
-10. Review the Render free-plan suitability and use durable object storage for production uploads.
-
-### Defense preparation
-
-- Start with a clean disposable database, run migrations and local demo seed.
-- Verify user registration/login, broadcast and direct request, mechanic approval/acceptance, chat, status transitions, invoice/payment-state update, feedback, and administrator filters/charts.
-- Explain the atomic first-accept-wins update and show the competing request conflict test.
-- State clearly that payment is simulated, media is local-disk, and the health check verifies service/database connectivity but not complete production readiness.
-- Keep credentials private; do not display `.env`, secrets, stored hashes, or user tokens during the defense.
-- Confirm each participant’s actual contribution and rehearse individual technical questions.
-
-## Source references
-
-Evidence cited in this report is in the current web repository:
-
-- Application entry and routes: `server.js`, `src/routes/`
-- Runtime, database and security: `src/config/`, `src/middleware/`
-- Business logic: `src/controllers/`, `src/services/`
-- Models and lifecycle scripts: `src/models/`, `src/db/`
-- Frontend: `client/src/App.jsx`, `client/src/context/`, `client/src/pages/`, `client/src/components/`
-- API contract: `src/docs/openapi.json`
-- Automated tests: `tests/app.test.js`, `tests/config.test.js`
-- CI/deploy/setup: `.github/workflows/ci-cd.yml`, `render.yaml`, `Dockerfile`, `.env.example`, `README.md`
-- Diagram sources and exports: `docs/diagrams/`
-- Safe schema overview: `database/schema-reference.json`
+Future work should prioritize durable object storage and verified upload retrieval; a payment provider with signed webhooks and auditable settlement; automated browser-based role workflows and responsive/accessibility checks; a complete typed OpenAPI request/response contract; live map routing and mechanic GPS tracking with user consent; push notifications; native mobile clients; and an evaluated vehicle-fault triage assistant.

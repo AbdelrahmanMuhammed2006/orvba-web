@@ -53,7 +53,11 @@ async function reqJson(urlPath, options = {}) {
   return { status: res.status, data };
 }
 
-describe('ORVBA Capstone Full-Stack Test Suite (20 Tests)', () => {
+describe('ORVBA Capstone Full-Stack Test Suite (20 Tests)', {
+  skip: process.env.ORVBA_SKIP_DB_INTEGRATION_TESTS === '1'
+    ? 'MongoDB is unavailable at 127.0.0.1:27017; start MongoDB and rerun npm test.'
+    : false
+}, () => {
   before(async () => {
     await mongoose.connect(process.env.MONGO_URI);
     await Promise.all([

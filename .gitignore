@@ -6,3 +6,5 @@ uploads/*
 coverage/
 *.log
 database/private/
+__pycache__/
+*.py[cod]
